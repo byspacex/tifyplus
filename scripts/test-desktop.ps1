@@ -24,7 +24,8 @@ try {
             $settings = "[Setting]" + [Environment]::NewLine +
                 "current_theme = $($Commands[2])" + [Environment]::NewLine +
                 "color_scheme = $($Commands[4])" + [Environment]::NewLine +
-                "[AdditionalOptions]" + [Environment]::NewLine + "extensions = timer.js"
+                "[AdditionalOptions]" + [Environment]::NewLine + "extensions = timer.js" + [Environment]::NewLine +
+                ('custom_apps = ' + (Get-IniValue $Context.Config 'AdditionalOptions' 'custom_apps'))
             Set-Content -LiteralPath $Context.Config -Value $settings -Encoding ASCII
             return
         }
@@ -107,6 +108,20 @@ try {
     Restore-SpotifyAppearance $context 'Patched'
     Assert-Test (((Get-ClientState $context) -eq 'Stock') -and
         (Get-Content -LiteralPath $config -Raw) -eq $settings) 'original Spotify appearance restored with settings preserved'
+
+    $script:Temp = Join-Path $base 'marketplace-transaction'
+    $script:Snapshots.Clear()
+    $script:ApplyStarted = $false
+    Add-Content -LiteralPath $config -Value 'custom_apps = marketplace|other-app'
+    $market = Join-Path $base 'Themes\marketplace'
+    New-Item -ItemType Directory -Force -Path $market, $script:Temp | Out-Null
+    Set-Content -LiteralPath (Join-Path $market 'user.css') -Value '/* previous local Marketplace stylesheet */'
+    Assert-Test ((Install-Theme $context 'flow' 0 $false) -eq 'Apply') 'Marketplace fallback installed'
+    Assert-Test (((Get-IniValue $config 'Setting' 'current_theme') -eq 'marketplace') -and
+        ((Get-IniValue $config 'Setting' 'color_scheme') -eq 'Violet') -and
+        ((Get-IniValue $config 'AdditionalOptions' 'custom_apps') -eq 'marketplace|other-app') -and
+        ((Get-Content -LiteralPath (Join-Path $market 'tifyplus-theme.txt') -Raw).Trim() -eq 'flow') -and
+        (Test-Path -LiteralPath (Join-Path $market 'tifyplus-original\user.css'))) 'Marketplace keeps its theme installer enabled and preserves the old fallback'
 } finally {
     if ((Test-Path -LiteralPath $fixture) -and (Get-Item -LiteralPath $fixture).FullName -eq $fixture) {
         [IO.Directory]::Delete($fixture, $true)

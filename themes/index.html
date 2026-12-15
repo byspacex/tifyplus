@@ -19,24 +19,31 @@
       </a>
       <div class="catalog-nav-actions">
         <a href="/?lang=tr#landingHeroSection" id="playlist" data-copy="playlist">Çalma Listesi Stüdyosu</a>
+        <a href="#marketplace" data-copy="marketplace">Marketplace</a>
         <a href="?lang=en" id="language" hreflang="en" lang="en">English</a>
       </div>
     </nav>
   </header>
   <main class="catalog-wrap">
     <section class="catalog-hero" aria-labelledby="hero-title">
-      <div>
+      <div class="catalog-hero-copy">
         <h1 id="hero-title" data-copy="title">Tema Stüdyosu</h1>
         <p data-copy="intro">Spotify masaüstünü kişiselleştir. Gerçek ekran görüntülerini ve renkleri keşfet, seçtiğin temayı Windows uygulamasından uygula.</p>
-        <a class="catalog-button catalog-primary" href="/downloads/TifyPlus-Desktop.zip" download>
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          <span data-copy="download">Windows için indir</span>
-        </a>
+        <div class="hero-actions">
+          <a class="catalog-button catalog-primary" href="/downloads/TifyPlus-Desktop.zip" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span data-copy="download">Windows için indir</span>
+          </a>
+          <a class="catalog-button" href="#catalog-title" data-copy="browse">Kataloğu aç</a>
+        </div>
         <small data-copy="requirements">ZIP · Windows 10/11 · Spotify’ın web sürümü</small>
       </div>
       <figure class="catalog-hero-preview">
-        <img src="/theme-catalog/flow/violet.jpg" alt="" width="1024" height="630" fetchpriority="high">
-        <figcaption>Flow / Violet</figcaption>
+        <img id="featured-image" src="/theme-catalog/flow/violet.jpg" alt="" width="1024" height="630" fetchpriority="high">
+        <figcaption>
+          <span id="featured-caption">Flow / Violet</span>
+          <button id="featured-preview" class="catalog-button" type="button" data-copy="preview" hidden>Ön izle</button>
+        </figcaption>
       </figure>
     </section>
     <section aria-labelledby="catalog-title" class="catalog-section">
@@ -46,8 +53,17 @@
       </div>
       <div class="catalog-controls">
         <label>
-          <span data-copy="search">Tema veya geliştirici</span>
-          <input id="search" type="search" autocomplete="off" maxlength="100" placeholder="Flow, Matte…">
+          <span data-copy="search">Tema, renk veya geliştirici</span>
+          <input id="search" type="search" autocomplete="off" maxlength="100" placeholder="Flow, Violet…">
+        </label>
+        <label>
+          <span data-copy="collection">Koleksiyon</span>
+          <select id="collection">
+            <option value="" data-copy="all">Tümü</option>
+            <option value="marketplace" data-copy="marketplace">Marketplace</option>
+            <option value="community" data-copy="community">Topluluk</option>
+            <option value="tifyplus" hidden>Tify Plus</option>
+          </select>
         </label>
         <label>
           <span data-copy="category">Kategori</span>
@@ -67,6 +83,13 @@
       <button id="retry" type="button" class="catalog-button" data-copy="retry" hidden>Tekrar dene</button>
       <noscript>Tema kataloğunu açmak için JavaScript’i etkinleştir. Enable JavaScript to browse the theme catalog.</noscript>
     </section>
+    <section id="marketplace" class="catalog-integration" aria-labelledby="marketplace-title">
+      <div>
+        <h2 id="marketplace-title" data-copy="marketplaceTitle">Marketplace ile birlikte</h2>
+        <p data-copy="marketplaceText">Tify Plus teması Spotify’ın temel görünümü olarak kalır. Marketplace’ten bir tema seçtiğinde onun görünümü devreye girer. Marketplace temasını kaldırdığında Tify Plus görünümü geri gelir.</p>
+      </div>
+      <a class="catalog-button" href="https://github.com/spicetify/marketplace" data-copy="marketplaceSource">Spicetify Marketplace</a>
+    </section>
   </main>
   <footer class="catalog-footer">
     <div class="catalog-wrap">
@@ -81,6 +104,7 @@
     </div>
     <img id="preview-image" alt="">
     <p id="preview-description"></p>
+    <p id="preview-note" class="catalog-notice" hidden></p>
     <p id="preview-compatibility" class="catalog-notice"></p>
     <div class="dialog-actions">
       <label><span data-copy="color">Renk seçeneği</span> <select id="variant"></select></label>

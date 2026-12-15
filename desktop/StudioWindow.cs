@@ -74,7 +74,7 @@ internal sealed class StudioWindow
         Click("OpenBackups", () => OpenLocal(Path.Combine(service.Home, "backups"), "Henüz ayar yedeği yok."));
         Click("ThemeSource", () =>
         {
-            if (theme != null && Regex.IsMatch(theme.source, "^https://github\\.com/spicetify/spicetify-themes/tree/[a-f0-9]{40}/[A-Za-z0-9_-]+$"))
+            if (theme != null && Regex.IsMatch(theme.source, "^https://github\\.com/(spicetify/spicetify-themes|byspacex/tifyplus)/tree/[a-f0-9]{40}/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$"))
                 Open(theme.source);
         });
         Click("LargePreview", ShowPreview);

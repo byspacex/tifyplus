@@ -9,8 +9,8 @@
       "author": "Ruixi-Zhang · yslDevelop · ian-Liaozy · alexcasieri30",
       "group": "colorful",
       "description": {
-        "tr": "Yumuşak geçişler ve pastel tonlar.",
-        "en": "Soft gradients and pastel tones."
+        "tr": "Yumuşak geçişler ve pastel tonlar. Tify Plus sürümü geniş alt oynatma çubuğunu kullanır.",
+        "en": "Soft gradients and pastel tones. The Tify Plus adaptation keeps the full-width player at the bottom."
       },
       "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Flow",
       "variants": [
@@ -32,13 +32,18 @@
       ],
       "compatibility": "unverified",
       "files": {
-        "user.css": "d0fe6c2bae3c82a2098ba11c2432f836a0aa7e72aaeda009ed8b1cf782df5da9",
+        "user.css": "abf441dd60b4d78844edc231ad9c8150e6c355bfd803bcd99a80e8060bcf60e2",
         "color.ini": "cc6674017fb4775ae6552bdda5db21a8426c33f163ac0fb2f66d31109f7cbafb",
         "LICENSE.txt": "8c95e78802a6012c9909aaeca6a474ced12e18232f0b9f9b9c35c951d7bc621c",
         "violet.jpg": "d4436b88988919d4b1426ab8d53d9f63d26c511c46e44db3888cea4697bdb3b4",
         "ocean.jpg": "544765fb27abef48e3863bea016d7aa0e71097bd48b6282bb7ad0f9b641ec09f",
         "pink.jpg": "78f2dd5354639553d6d386793dfd543de09575ce8acea1fdbd4c13eaa21995cb"
-      }
+      },
+      "previewNote": {
+        "tr": "Kaynak ekran görüntüleri dikey oynatıcıyı gösterebilir. Tify Plus sürümünde kontroller alttadır.",
+        "en": "Upstream screenshots may show the vertical player. The Tify Plus adaptation places playback controls at the bottom."
+      },
+      "collection": "marketplace"
     },
     {
       "id": "ziro",
@@ -75,7 +80,8 @@
         "rose-pine.jpg": "50086f047657b5dda5ba3375de7552ce3dd7dc694d3a0c4c76fd4a188dce3b97",
         "rose-pine-moon.jpg": "5f760ae7a4d12adfadd684b4644cbab226c0a78979d8f4d7046bfe565b85b5c8",
         "rose-pine-dawn.jpg": "9fa55ef34966e2cd40f3dbc12ff20adb9309002c0ae71bc07dd0dca88bca26ee"
-      }
+      },
+      "collection": "marketplace"
     },
     {
       "id": "matte",
@@ -112,7 +118,8 @@
         "matte.jpg": "8910952388dda4fe24fae521b6678f9099d886a9cef822f1cf23483d7885c48b",
         "periwinkle-dark.jpg": "ca0986bf27764439aa4d7ab7371a93aaacb33d192da0d63100b8c51a6e389de8",
         "porcelain.jpg": "f172da22896f8563b5218839589803e68af12f15eef9df6afeb85a06386187da"
-      }
+      },
+      "collection": "marketplace"
     },
     {
       "id": "nightlight",
@@ -137,7 +144,8 @@
         "color.ini": "aa4ec4ff202ddeaabc8c06d4f6bdf95e3134dd925e6b8aedb0ad4bd0e553d0dc",
         "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
         "nightlight-colors.jpg": "d7791001406c6c07f745dbc4cf0f16b61a72a294a4951e4d9221e17eb8ec06c3"
-      }
+      },
+      "collection": "community"
     },
     {
       "id": "sharkblue",
@@ -162,7 +170,8 @@
         "color.ini": "ea78a04bd9a7a5c8a869fce3954c5f670201435144a06326452b520c8b69a85e",
         "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
         "base.jpg": "522f4f499dcc0fe32686d1b6853668985662c7faaf3ae0f81324ca71af30bfcd"
-      }
+      },
+      "collection": "marketplace"
     },
     {
       "id": "burntsienna",
@@ -187,7 +196,8 @@
         "color.ini": "0b2abe1901f3a29efa66440ea11d12c27398d6aa8c28e4bb032d21b2bc43b672",
         "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
         "base.jpg": "ce134712c164ed933c2c685f673690e0ae5468e6ac94c724dda6fc2c3a665108"
-      }
+      },
+      "collection": "marketplace"
     },
     {
       "id": "onepunch",
@@ -224,7 +234,8 @@
         "dark_home.png": "673087e8bea1de3207f1cb0834dd22b22dfa5c261c74e50885281cbdb36a1a61",
         "light_home.png": "86bb169701a77cb59b2fed4194ac7f002be64d46ee16ffd1a4247932c9e52ac0",
         "legacy_ylx.png": "8e49b8869075f17b6e1619b2f21fd6af4f4af00c14a7516d5591ab3b917e2e1f"
-      }
+      },
+      "collection": "marketplace"
     },
     {
       "id": "dreary",
@@ -261,8 +272,35 @@
         "deeper.png": "cd95571be7cd743e61fa92c1ab8e7c3e992bb4bd07543a90cf0cb2da4f0e0b3c",
         "golden.png": "9f1c3fb24092a7d85882b3ef5a3d5d85c1bd9a06f438d0df96501fd60b44835c",
         "mono.png": "82a336f439277f34868732a37a1ad4f3c00020c9e357e221233a5075535652ef"
-      }
+      },
+      "collection": "community"
+    },
+    {
+      "id": "blossom",
+      "name": "Blossom",
+      "author": "Robatortas",
+      "group": "dark",
+      "description": {
+        "tr": "Spotify için sade, koyu bir görünüm.",
+        "en": "A simple dark look for Spotify."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Blossom",
+      "compatibility": "unverified",
+      "variants": [
+        {
+          "scheme": "dark",
+          "image": "blossom/home.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Blossom/images/home.png"
+        }
+      ],
+      "files": {
+        "user.css": "cdb5bac10661d92791e0ea33e38ae240058042e92b102ee4565fe2ad38fee74f",
+        "color.ini": "c184e36cabc15b36939d38d9ee5dc1ba8660e91b1cccc4732399450342aec893",
+        "LICENSE.txt": "c3c71f487faa6c82cf1ed064460f63d5667140e56e9df9e721a8719fea0f8273",
+        "home.png": "975a2c472aec21e26832537ca57c07030cd287cdd823927ab4fe2ba5a2cc5486"
+      },
+      "collection": "marketplace"
     }
   ],
-  "serial": 1
+  "serial": 2
 }

@@ -8,7 +8,10 @@ const dictionary = {
     playlist: 'Çalma Listesi Stüdyosu',
     intro: 'Spotify masaüstünü kişiselleştir. Gerçek ekran görüntülerini ve renkleri keşfet, seçtiğin temayı Windows uygulamasından uygula.',
     download: 'Windows için indir', requirements: 'ZIP · Windows 10/11 · Spotify’ın web sürümü',
-    catalog: 'Tema kataloğu', search: 'Tema veya geliştirici', category: 'Kategori',
+    catalog: 'Tema kataloğu', search: 'Tema, renk veya geliştirici', category: 'Kategori',
+    browse: 'Kataloğu aç', collection: 'Koleksiyon', community: 'Topluluk', marketplace: 'Marketplace',
+    marketplaceTitle: 'Marketplace ile birlikte', marketplaceSource: 'Spicetify Marketplace',
+    marketplaceText: 'Tify Plus teması Spotify’ın temel görünümü olarak kalır. Marketplace’ten bir tema seçtiğinde onun görünümü devreye girer. Marketplace temasını kaldırdığında Tify Plus görünümü geri gelir.',
     all: 'Tümü', minimal: 'Minimal', dark: 'Koyu', colorful: 'Renkli', favorites: 'Favoriler',
     footer: 'Tify Plus bağımsız bir açık kaynak projesidir.', close: 'Kapat', color: 'Renk seçeneği',
     source: 'GitHub kaynağı', preview: 'Ön izle', retry: 'Tekrar dene',
@@ -22,7 +25,10 @@ const dictionary = {
     title: 'Theme Studio', playlist: 'Playlist Studio',
     intro: 'Make Spotify desktop yours. Browse real screenshots and color schemes, then apply your chosen theme in the Windows app.',
     download: 'Download for Windows', requirements: 'ZIP · Windows 10/11 · Spotify from the web',
-    catalog: 'Theme catalog', search: 'Theme or creator', category: 'Category',
+    catalog: 'Theme catalog', search: 'Theme, color, or creator', category: 'Category',
+    browse: 'Browse catalog', collection: 'Collection', community: 'Community', marketplace: 'Marketplace',
+    marketplaceTitle: 'Works with Marketplace', marketplaceSource: 'Spicetify Marketplace',
+    marketplaceText: 'Your Tify Plus theme is the base look in Spotify. A theme selected in Marketplace takes over while it is active. Removing it in Marketplace brings back your Tify Plus theme.',
     all: 'All', minimal: 'Minimal', dark: 'Dark', colorful: 'Colorful', favorites: 'Favorites',
     footer: 'Tify Plus is an independent open-source project.', close: 'Close', color: 'Color scheme',
     source: 'GitHub source', preview: 'Preview', retry: 'Try again',
@@ -49,6 +55,7 @@ const catalogUrl = '/theme-catalog/catalog.json';
 let themes = [];
 let favoriteIds = new Set();
 let selected;
+let featured;
 let cached = false;
 let favoritesStorage;
 
@@ -78,9 +85,11 @@ function create(tag, className, text) {
 function render() {
   const query = get('search').value.trim().toLowerCase();
   const group = get('category').value;
+  const collection = get('collection').value;
   const favoritesOnly = favoriteFilter.getAttribute('aria-pressed') === 'true';
   const matches = themes.filter(theme =>
     (!group || theme.group === group) &&
+    (!collection || (theme.collection || 'community') === collection) &&
     (!favoritesOnly || favoriteIds.has(theme.id)) &&
     [theme.name, theme.author, ...theme.variants.map(variant => variant.scheme)]
       .some(value => value.toLowerCase().includes(query))
@@ -99,7 +108,9 @@ function renderCard(theme) {
   image.loading = 'lazy';
   const heading = create('div');
   heading.append(create('h3', '', theme.name), create('p', '', theme.author));
-  const details = create('p', 'theme-meta', copy.colors(theme.variants.length) + ' · ' + copy[theme.compatibility]);
+  const publisher = theme.collection === 'tifyplus' ? 'Tify Plus' : copy[theme.collection || 'community'];
+  const details = create('p', 'theme-meta', publisher + ' · ' + copy.colors(theme.variants.length));
+  const compatibility = create('p', 'theme-meta', copy[theme.compatibility]);
   const actions = create('div', 'theme-card-actions');
   const open = create('button', 'catalog-button', copy.preview);
   open.type = 'button';
@@ -122,7 +133,7 @@ function renderCard(theme) {
     }
   });
   actions.append(open, favorite);
-  body.append(heading, details, actions);
+  body.append(heading, details, compatibility, actions);
   card.append(image, body);
   return card;
 }
@@ -139,6 +150,9 @@ function openPreview(theme) {
   get('preview-title').textContent = theme.name;
   get('preview-author').textContent = theme.author;
   get('preview-description').textContent = theme.description[language];
+  const note = get('preview-note');
+  note.textContent = theme.previewNote?.[language] || '';
+  note.hidden = !note.textContent;
   get('preview-compatibility').textContent = copy[theme.compatibility];
   get('variant').replaceChildren(...theme.variants.map(variant => new Option(variant.scheme)));
   get('source').href = theme.source;
@@ -168,6 +182,14 @@ async function loadCatalog() {
     if (body.schema !== 1 || !Array.isArray(body.themes)) throw new Error('Unsupported catalog');
     if (!cached) cache?.put(catalogUrl, response).catch(() => {});
     themes = body.themes;
+    get('collection').querySelector('[value="tifyplus"]').hidden = !themes.some(theme => theme.collection === 'tifyplus');
+    featured = themes.find(theme => theme.id === 'flow') || themes[0];
+    if (featured) {
+      get('featured-image').src = '/theme-catalog/' + featured.variants[0].image;
+      get('featured-image').alt = copy.image(featured.name, featured.variants[0].scheme);
+      get('featured-caption').textContent = featured.name + ' / ' + featured.variants[0].scheme;
+      get('featured-preview').hidden = false;
+    }
     render();
   } catch {
     error.textContent = copy.unavailable;
@@ -181,6 +203,8 @@ async function loadCatalog() {
 get('variant').addEventListener('change', showVariant);
 get('search').addEventListener('input', render);
 get('category').addEventListener('change', render);
+get('collection').addEventListener('change', render);
+get('featured-preview').addEventListener('click', () => openPreview(featured));
 favoriteFilter.addEventListener('click', () => {
   favoriteFilter.setAttribute('aria-pressed', favoriteFilter.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
   render();

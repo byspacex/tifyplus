@@ -1,15 +1,17 @@
 :root {
-  --studio-bg: #060812;
-  --studio-surface: #101622;
-  --studio-surface-raised: #192332;
-  --studio-line: #384659;
-  --studio-text: #f5f8fb;
-  --studio-muted: #b0bdcd;
-  --studio-accent: #a8ff26;
-  --studio-accent-ink: #101b05;
-  --studio-link: #b6ff5c;
+  --studio-bg: #0a0c11;
+  --studio-surface: #141923;
+  --studio-surface-raised: #1d2431;
+  --studio-line: #364453;
+  --studio-text: #f3f7fc;
+  --studio-muted: #a7b4c4;
+  --studio-accent: #adfa5a;
+  --studio-accent-ink: #132209;
+  --studio-link: #adfa5a;
   --studio-outline: #99f0ef;
   --studio-overlay: rgb(3 7 16 / .82);
+  --studio-feature-start: #1c2d2b;
+  --studio-feature-end: #101420;
   --studio-font: 'Noto Sans Variable', 'Segoe UI', system-ui, sans-serif;
   --studio-max: 76rem;
   --studio-control: 2.75rem;
@@ -34,6 +36,8 @@
   --studio-muted: #405747;
   --studio-link: #325d09;
   --studio-outline: #235f73;
+  --studio-feature-start: #edf4e7;
+  --studio-feature-end: #f1f5fc;
 }
 
 .studio-entry {
@@ -69,6 +73,7 @@
 }
 
 .studio-entry-card > i { color: var(--studio-link); font-size: 1.2rem; }
+.studio-entry-theme { background: linear-gradient(115deg, var(--studio-feature-start), var(--studio-feature-end)); }
 .studio-entry-card h2 { font-size: var(--studio-heading); line-height: 1.15; letter-spacing: -.035em; }
 .studio-entry-card p { color: var(--studio-muted); max-width: 36ch; }
 .studio-entry-card span { color: var(--studio-link); font-weight: 700; margin-top: var(--studio-xs); }
