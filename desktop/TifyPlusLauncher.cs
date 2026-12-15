@@ -24,9 +24,14 @@ internal static class TifyPlusLauncher
     private static int Main(string[] args)
     {
         bool scheduled = args.Length == 1 && args[0] == "--scheduled";
-        if (!scheduled && args.Length != 0) return 2;
+        bool bridge = args.Length == 1 && args[0] == "--bridge";
+        bool enable = args.Length == 1 && args[0] == "--enable-repair";
+        bool studio = args.Length == 1 && args[0] == "--studio";
+        if (!scheduled && !bridge && !enable && !studio && args.Length != 0) return 2;
         try
         {
+            if (bridge) return SpotifyBridge.Run();
+            if (enable) { new DesktopServices().SetRepair(true); return 0; }
             if (scheduled)
             {
                 string worker = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Maintenance.ps1");
@@ -37,7 +42,8 @@ internal static class TifyPlusLauncher
                 }
             }
             var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
-            return app.Run(new StudioWindow(new DesktopServices()).Window);
+            var services = new DesktopServices();
+            return app.Run(studio ? new StudioWindow(services).Window : new SetupWindow(services).Window);
         }
         catch (Exception error)
         {

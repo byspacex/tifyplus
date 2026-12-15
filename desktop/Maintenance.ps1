@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet('Repair', 'ScheduledRepair', 'ApplyTheme', 'UpdateTheme', 'RefreshCatalog', 'BackupSettings', 'UpdateCli', 'Marketplace', 'Restore')]
+    [ValidateSet('Repair', 'ScheduledRepair', 'InstallTifyApp', 'ApplyTheme', 'UpdateTheme', 'RefreshCatalog', 'BackupSettings', 'UpdateCli', 'Marketplace', 'Restore')]
     [string]$Action = 'Repair',
     [string]$ThemeId,
     [int]$Variant = 0,
@@ -247,11 +247,68 @@ function Test-MarketplaceEnabled($Context) {
     'marketplace' -in ((Get-IniValue $Context.Config 'AdditionalOptions' 'custom_apps') -split '\|')
 }
 
+function Test-TifyAppReady($Context) {
+    if ('tifyplus' -notin ((Get-IniValue $Context.Config 'AdditionalOptions' 'custom_apps') -split '\|') -or
+        -not (Test-Path -LiteralPath (Join-Path $Context.Apps 'xpui\spicetify-routes-tifyplus.js') -PathType Leaf)) { return $false }
+    $installed = Join-Path $Context.ConfigRoot 'CustomApps\tifyplus'
+    $source = Join-Path $PSScriptRoot 'tifyplus'
+    foreach ($name in @('manifest.json', 'runtime.js')) {
+        $file = Join-Path $installed $name
+        $expected = Join-Path $source $name
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or -not (Test-Path -LiteralPath $expected -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $expected -Algorithm SHA256).Hash) { return $false }
+    }
+    $keyFile = Join-Path $base 'bridge.key'
+    $index = Join-Path $installed 'index.js'
+    $template = Join-Path $source 'index.js'
+    if (-not (Test-Path -LiteralPath $keyFile -PathType Leaf) -or -not (Test-Path -LiteralPath $index -PathType Leaf) -or
+        -not (Test-Path -LiteralPath $template -PathType Leaf)) { return $false }
+    $key = [IO.File]::ReadAllText($keyFile).Trim()
+    [IO.File]::ReadAllText($index) -ceq [IO.File]::ReadAllText($template).Replace('__TIFY_BRIDGE_KEY__', $key)
+}
+
+function Install-TifyApp($Context) {
+    $source = Join-Path $PSScriptRoot 'tifyplus'
+    if (-not (Test-Path -LiteralPath (Join-Path $source 'index.js') -PathType Leaf)) {
+        throw 'Spotify içi Tify Plus paketi bulunamadı.'
+    }
+    $keyFile = Join-Path $base 'bridge.key'
+    if (-not (Test-Path -LiteralPath $keyFile -PathType Leaf)) {
+        $bytes = New-Object byte[] 32
+        $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+        try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
+        [IO.File]::WriteAllText($keyFile, ([BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant()))
+    }
+    $key = [IO.File]::ReadAllText($keyFile).Trim()
+    if ($key -notmatch '^[a-f0-9]{64}$') { throw 'Yerel bağlantı anahtarı geçersiz.' }
+    $stage = Join-Path $script:Temp 'tifyplus-stage'
+    Copy-Item -LiteralPath $source -Destination $stage -Recurse
+    $index = Join-Path $stage 'index.js'
+    $content = [IO.File]::ReadAllText($index)
+    if (-not $content.Contains('__TIFY_BRIDGE_KEY__')) { throw 'Spotify uygulaması bağlantı şablonu geçersiz.' }
+    [IO.File]::WriteAllText($index, $content.Replace('__TIFY_BRIDGE_KEY__', $key), [Text.UTF8Encoding]::new($false))
+    Set-Replacement $stage (Join-Path $Context.ConfigRoot 'CustomApps\tifyplus') 'tifyplus-previous'
+    if ('tifyplus' -notin ((Get-IniValue $Context.Config 'AdditionalOptions' 'custom_apps') -split '\|')) {
+        Invoke-Spice $Context @('config', 'custom_apps', 'tifyplus')
+    }
+    if ('tifyplus' -notin ((Get-IniValue $Context.Config 'AdditionalOptions' 'custom_apps') -split '\|')) {
+        throw 'Tify Plus uygulama ayarı kaydedilemedi.'
+    }
+}
+
 function Test-MarketplaceNeedsRepair($Context) {
-    (Test-MarketplaceEnabled $Context) -and (
+    $desired = (Test-MarketplaceEnabled $Context) -or (Test-Path -LiteralPath (Join-Path $base 'marketplace-enabled') -PathType Leaf)
+    $desired -and (
+        -not (Test-MarketplaceEnabled $Context) -or
         -not (Test-Path -LiteralPath (Join-Path $Context.ConfigRoot 'CustomApps\marketplace\index.js') -PathType Leaf) -or
         -not (Test-Path -LiteralPath (Join-Path $Context.Apps 'xpui\spicetify-routes-marketplace.js') -PathType Leaf)
     )
+}
+
+function Save-ProtectionConfig($Context) {
+    if (Test-Path -LiteralPath $Context.Config -PathType Leaf) {
+        Copy-Item -LiteralPath $Context.Config -Destination (Join-Path $base 'last-good-config.ini') -Force
+    }
 }
 
 function Save-DirectorySnapshot([string]$Target, [string]$Name) {
@@ -408,9 +465,27 @@ try {
         return
     }
 
+    $tifyEnabled = Test-Path -LiteralPath (Join-Path $base 'tify-app-enabled') -PathType Leaf
+    if ($automatic -and $tifyEnabled -and (Test-MarketplaceEnabled $context) -and
+        -not (Test-Path -LiteralPath (Join-Path $base 'marketplace-enabled') -PathType Leaf)) {
+        [IO.File]::WriteAllText((Join-Path $base 'marketplace-enabled'), '1')
+    }
+    if ($automatic -and $tifyEnabled -and -not (Test-Path -LiteralPath $context.Config -PathType Leaf)) {
+        $saved = Join-Path $base 'last-good-config.ini'
+        if ((Test-Path -LiteralPath $saved -PathType Leaf) -and
+            -not (Get-Process -Name Spotify -ErrorAction SilentlyContinue) -and
+            ('tifyplus' -in ((Get-IniValue $saved 'AdditionalOptions' 'custom_apps') -split '\|'))) {
+            [IO.Directory]::CreateDirectory($context.ConfigRoot) | Out-Null
+            Copy-Item -LiteralPath $saved -Destination $context.Config
+        }
+    }
     $initialState = Get-ClientState $context
+    $tifyNeedsRepair = $tifyEnabled -and -not (Test-TifyAppReady $context)
     if ($automatic -and ($initialState -in @('Missing', 'Store', 'Unknown') -or
-        ($initialState -eq 'Patched' -and -not (Test-MarketplaceNeedsRepair $context)))) { return }
+        ($initialState -eq 'Patched' -and -not (Test-MarketplaceNeedsRepair $context) -and -not $tifyNeedsRepair))) {
+        if ($initialState -eq 'Patched' -and $tifyEnabled) { Save-ProtectionConfig $context }
+        return
+    }
     if ($automatic -and (-not (Test-Path -LiteralPath $context.Config) -or
         -not (Test-Path -LiteralPath (Join-Path $context.StateRoot 'Backup')))) { return }
     if (Get-Process -Name Spotify -ErrorAction SilentlyContinue) {
@@ -434,6 +509,7 @@ try {
     $hadConfig = Test-Path -LiteralPath $context.Config -PathType Leaf
     if ($hadConfig) { Copy-Item -LiteralPath $context.Config -Destination $configSnapshot }
     $configTracked = $true
+    $null = Backup-Settings $context
     if ($Action -eq 'Restore') {
         Restore-SpotifyAppearance $context $initialState
         [IO.File]::WriteAllText($pauseFile, (Get-Date -Format o))
@@ -471,21 +547,38 @@ try {
         if ($themeChange -eq 'Current') { $message = 'Seçilen tema güncel.'; return }
         if ($themeChange -eq 'Updated') { $message = 'Seçilen tema güncellendi.'; return }
     }
-    if ($Action -eq 'Marketplace' -or (
+    if ($Action -eq 'Marketplace' -or ($Action -eq 'InstallTifyApp' -and -not (Test-MarketplaceEnabled $context)) -or (
         (Test-MarketplaceEnabled $context) -and
         -not (Test-Path -LiteralPath (Join-Path $context.ConfigRoot 'CustomApps\marketplace\index.js') -PathType Leaf)
     )) { Install-Marketplace $context }
+    if ($automatic -and (Test-MarketplaceNeedsRepair $context) -and
+        -not (Test-MarketplaceEnabled $context) -and
+        (Test-Path -LiteralPath (Join-Path $context.ConfigRoot 'CustomApps\marketplace\index.js') -PathType Leaf)) {
+        Invoke-Spice $context @('config', 'custom_apps', 'marketplace')
+    }
+    if ($automatic -and (Test-MarketplaceNeedsRepair $context) -and
+        -not (Test-Path -LiteralPath (Join-Path $context.ConfigRoot 'CustomApps\marketplace\index.js') -PathType Leaf)) {
+        Install-Marketplace $context
+    }
+    if ($Action -eq 'InstallTifyApp' -or $tifyNeedsRepair) { Install-TifyApp $context }
     if (($themeChange -eq 'Apply' -or $Action -eq 'Marketplace' -or $updateCli) -or
-        $initialState -eq 'Stock' -or (Test-MarketplaceNeedsRepair $context)) {
+        $initialState -eq 'Stock' -or (Test-MarketplaceNeedsRepair $context) -or
+        $Action -eq 'InstallTifyApp' -or $tifyNeedsRepair) {
         Invoke-Apply $context $initialState $updateCli
         $message = switch ($Action) {
             'ApplyTheme' { 'Tema uygulandı. Spotifyʼı açabilirsiniz.' }
             'UpdateTheme' { 'Tema mevcut renk seçeneğiyle güncellendi.' }
             'Marketplace' { 'Marketplace kuruldu veya güncellendi.' }
             'UpdateCli' { 'Spicetify ve mevcut ayarlar uygulandı.' }
+            'InstallTifyApp' { 'Tify Plus Spotify içine kuruldu.' }
             default { 'Spicetify ve kurulu özelleştirmeler yeniden uygulandı.' }
         }
     } else { $message = 'Spicetify zaten uygulanmış durumda.' }
+    if ($Action -eq 'InstallTifyApp') {
+        [IO.File]::WriteAllText((Join-Path $base 'tify-app-enabled'), '1')
+        if (Test-MarketplaceEnabled $context) { [IO.File]::WriteAllText((Join-Path $base 'marketplace-enabled'), '1') }
+    }
+    if ($tifyEnabled -or $Action -eq 'InstallTifyApp') { Save-ProtectionConfig $context }
     if ($automatic -and (Test-Path -LiteralPath $retryFile)) { Remove-Item -LiteralPath $retryFile -Force }
 } catch {
     $exitCode = 1

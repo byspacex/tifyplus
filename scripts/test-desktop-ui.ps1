@@ -40,6 +40,7 @@ try {
     Set-Content -LiteralPath (Join-Path $config 'config-xpui.ini') -Value '[Setting]', 'current_theme = Flow'
     $launcher = Join-Path $fixture 'TifyPlus-Desktop\TifyPlus.exe'
     $start = [Diagnostics.ProcessStartInfo]::new($launcher)
+    $start.Arguments = '--studio'
     $start.UseShellExecute = $false
     $start.EnvironmentVariables['LOCALAPPDATA'] = $appData
     $start.EnvironmentVariables['SPICETIFY_CONFIG'] = $config

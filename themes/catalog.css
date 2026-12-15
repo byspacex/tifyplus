@@ -78,6 +78,25 @@
   list-style: none; padding: 0; margin: 0; display: grid; gap: var(--studio-md);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
+
+/* Keep the catalog and its controls close to the top on every screen. */
+.catalog-hero {
+  padding: clamp(14px, 2.5vw, 26px);
+  margin-block: 18px 28px;
+  gap: 20px;
+  border-radius: 18px;
+}
+.catalog-hero h1 { font-size: clamp(1.8rem, 4vw, 3.1rem); }
+.catalog-hero p { margin-block: 8px 14px; font-size: 1rem; }
+.catalog-hero-preview { max-width: 300px; justify-self: end; }
+.catalog-hero-preview figcaption { font-size: .8rem; }
+.catalog-controls { margin-block: 12px 18px; }
+@media (min-width: 720px) {
+  .catalog-hero { grid-template-columns: minmax(0, 1fr) minmax(180px, 280px); }
+}
+@media (max-width: 719px) {
+  .catalog-hero-preview { display: none; }
+}
 .theme-card {
   background: var(--studio-surface); border: 1px solid var(--studio-line);
   border-radius: var(--studio-radius-lg); overflow: hidden;

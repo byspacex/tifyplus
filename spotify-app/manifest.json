@@ -1,0 +1,6 @@
+{
+  "name": "Tify Plus",
+  "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"currentColor\" d=\"M3 5h18v3h-7v12h-4V8H3z\"/></svg>",
+  "active-icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"currentColor\" d=\"M3 5h18v3h-7v12h-4V8H3z\"/></svg>",
+  "subfiles_extension": ["runtime.js"]
+}

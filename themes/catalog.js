@@ -6,8 +6,8 @@ const dictionary = {
   tr: {
     title: 'Tema Stüdyosu',
     playlist: 'Çalma Listesi Stüdyosu',
-    intro: 'Spotify masaüstünü kişiselleştir. Gerçek ekran görüntülerini ve renkleri keşfet, seçtiğin temayı Windows uygulamasından uygula.',
-    download: 'Windows için indir', requirements: 'ZIP · Windows 10/11 · Spotify’ın web sürümü',
+    intro: 'Temaları keşfet. Windows paketini kurduktan sonra Tify Plus’ı Spotify içinden aç ve görünümünü yönet.',
+    download: 'Windows için indir', requirements: 'ZIP · Windows 10/11 · Spotify masaüstü',
     catalog: 'Tema kataloğu', search: 'Tema, renk veya geliştirici', category: 'Kategori',
     browse: 'Kataloğu aç', collection: 'Koleksiyon', community: 'Topluluk', marketplace: 'Marketplace',
     marketplaceTitle: 'Marketplace ile birlikte', marketplaceSource: 'Spicetify Marketplace',
@@ -23,8 +23,8 @@ const dictionary = {
   },
   en: {
     title: 'Theme Studio', playlist: 'Playlist Studio',
-    intro: 'Make Spotify desktop yours. Browse real screenshots and color schemes, then apply your chosen theme in the Windows app.',
-    download: 'Download for Windows', requirements: 'ZIP · Windows 10/11 · Spotify from the web',
+    intro: 'Explore themes. After installing the Windows package, open Tify Plus inside Spotify to manage your appearance.',
+    download: 'Download for Windows', requirements: 'ZIP · Windows 10/11 · Spotify desktop',
     catalog: 'Theme catalog', search: 'Theme, color, or creator', category: 'Category',
     browse: 'Browse catalog', collection: 'Collection', community: 'Community', marketplace: 'Marketplace',
     marketplaceTitle: 'Works with Marketplace', marketplaceSource: 'Spicetify Marketplace',

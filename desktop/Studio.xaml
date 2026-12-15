@@ -342,6 +342,7 @@
                 <WrapPanel>
                   <Button x:Name="UpdateCli" Margin="{StaticResource ActionGap}" Content="Spicetify’ı kur veya güncelle"/>
                   <Button x:Name="UpdateMarketplace" Margin="{StaticResource ActionGap}" Content="Marketplace’i kur veya güncelle"/>
+                  <Button x:Name="InstallTifyApp" Margin="{StaticResource ActionGap}" Content="Spotify içine Tify Plus kur"/>
                   <Button x:Name="BackupSettings" Margin="{StaticResource ActionGap}" Content="Ayarları yedekle"/>
                   <Button x:Name="OpenBackups" Margin="{StaticResource ActionGap}" Content="Yedekleri aç"/>
                   <Button x:Name="RestoreSpotify" Margin="{StaticResource ActionGap}" Content="Özgün görünümü geri yükle"/>

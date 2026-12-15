@@ -47,6 +47,26 @@ const mark = await readFile(resolve(root, 'public/brand/tify-plus-mark-192.png')
 desktop['TifyPlus-Desktop/app/brand.png'] = mark;
 sha.update(mark);
 for (const [path, bytes] of Object.entries(files)) desktop['TifyPlus-Desktop/app/theme-catalog/' + path] = bytes;
+const appRoot = 'TifyPlus-Desktop/app/tifyplus/';
+const appCatalog = catalog.themes.map(theme => ({
+  id: theme.id, name: theme.name, author: theme.author, group: theme.group,
+  source: theme.source, compatibility: theme.compatibility,
+  variants: theme.variants.map(v => ({
+    scheme: v.scheme,
+    image: 'data:image/' + (v.image.endsWith('.png') ? 'png' : 'jpeg') + ';base64,' + files[v.image].toString('base64')
+  }))
+}));
+const readApp = name => readFile(resolve(root, 'spotify-app', name), 'utf8');
+const appIndex = (await readApp('index.template.js'))
+  .replace('/*__TIFY_CATALOG__*/ []', JSON.stringify(appCatalog))
+  .replace("/*__TIFY_STYLES__*/ ''", JSON.stringify(await readApp('style.css')));
+for (const [name, contents] of Object.entries({
+  'index.js': appIndex, 'manifest.json': await readApp('manifest.json'), 'runtime.js': await readApp('runtime.js')
+})) {
+  desktop[appRoot + name] = Buffer.from(contents);
+  sha.update(desktop[appRoot + name]);
+}
+// Include the custom app in the identity used by the scheduled repair package.
 desktop['TifyPlus-Desktop/app/release.txt'] = Buffer.from(sha.digest('hex').slice(0, 16) + '\n');
 
 const destination = resolve(process.argv[2] || resolve(root, 'dist/downloads'));
