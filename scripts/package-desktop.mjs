@@ -37,12 +37,15 @@ for (const theme of catalog.themes) {
 
 const desktop = {};
 const sha = createHash('sha256').update(catalogBytes);
-for (const name of ['TifyPlus.exe', 'README.txt', 'LICENSE.txt', 'TifyPlus.ps1', 'TifyPlus.xaml', 'Maintenance.ps1', 'Catalog.ps1']) {
+for (const name of ['TifyPlus.exe', 'README.txt', 'LICENSE.txt', 'Studio.xaml', 'Maintenance.ps1', 'Catalog.ps1']) {
   const bytes = await readFile(resolve(root, 'desktop', name));
   const folder = /\.(ps1|xaml)$/.test(name) ? 'TifyPlus-Desktop/app/' : 'TifyPlus-Desktop/';
   desktop[folder + name] = bytes;
   sha.update(bytes);
 }
+const mark = await readFile(resolve(root, 'public/brand/tify-plus-mark-192.png'));
+desktop['TifyPlus-Desktop/app/brand.png'] = mark;
+sha.update(mark);
 for (const [path, bytes] of Object.entries(files)) desktop['TifyPlus-Desktop/app/theme-catalog/' + path] = bytes;
 desktop['TifyPlus-Desktop/app/release.txt'] = Buffer.from(sha.digest('hex').slice(0, 16) + '\n');
 

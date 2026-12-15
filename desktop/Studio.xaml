@@ -1,0 +1,356 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="Tify Plus Desktop" Width="1240" Height="860" MinWidth="860" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Canvas}"
+        Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" FontSize="14"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Canvas" Color="#0A0C11"/>
+    <SolidColorBrush x:Key="Sidebar" Color="#0E1118"/>
+    <SolidColorBrush x:Key="Panel" Color="#141923"/>
+    <SolidColorBrush x:Key="Raised" Color="#1D2431"/>
+    <SolidColorBrush x:Key="Pressed" Color="#273343"/>
+    <SolidColorBrush x:Key="Line" Color="#293341"/>
+    <SolidColorBrush x:Key="Ink" Color="#F3F7FC"/>
+    <SolidColorBrush x:Key="Quiet" Color="#A7B4C4"/>
+    <SolidColorBrush x:Key="Accent" Color="#ADFA5A"/>
+    <SolidColorBrush x:Key="OnAccent" Color="#132209"/>
+    <SolidColorBrush x:Key="PreviewBackdrop" Color="#0C1119"/>
+    <LinearGradientBrush x:Key="FeatureBackdrop" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#1C2D2B" Offset="0"/>
+      <GradientStop Color="#151C29" Offset=".47"/>
+      <GradientStop Color="#101420" Offset="1"/>
+    </LinearGradientBrush>
+    <sys:Double x:Key="PageTitleSize">36</sys:Double>
+    <sys:Double x:Key="FeatureTitleSize">44</sys:Double>
+    <sys:Double x:Key="SectionTitleSize">24</sys:Double>
+    <sys:Double x:Key="SmallSize">12</sys:Double>
+    <sys:Double x:Key="ControlHeight">40</sys:Double>
+    <CornerRadius x:Key="CardRadius">13</CornerRadius>
+    <CornerRadius x:Key="FeatureRadius">21</CornerRadius>
+    <CornerRadius x:Key="ControlRadius">8</CornerRadius>
+    <Thickness x:Key="LineWidth">1</Thickness>
+    <Thickness x:Key="PageMargin">32,24,32,24</Thickness>
+    <Thickness x:Key="PanelPadding">22</Thickness>
+    <Thickness x:Key="ControlPadding">13,7</Thickness>
+    <Thickness x:Key="ActionGap">0,0,7,7</Thickness>
+    <Thickness x:Key="SectionGap">0,0,0,18</Thickness>
+    <Style TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Border x:Name="Grip" Background="{StaticResource Line}" CornerRadius="{StaticResource ControlRadius}" Margin="2"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="{StaticResource Quiet}"/></Trigger>
+              <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="{StaticResource Accent}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="TrackStep" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="{TemplateBinding Orientation}">
+              <Track.DecreaseRepeatButton><RepeatButton x:Name="Previous" Command="{x:Static ScrollBar.PageUpCommand}" Style="{StaticResource TrackStep}"/></Track.DecreaseRepeatButton>
+              <Track.Thumb><Thumb Style="{StaticResource ScrollThumb}"/></Track.Thumb>
+              <Track.IncreaseRepeatButton><RepeatButton x:Name="Next" Command="{x:Static ScrollBar.PageDownCommand}" Style="{StaticResource TrackStep}"/></Track.IncreaseRepeatButton>
+            </Track>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Orientation" Value="Horizontal">
+                <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/>
+                <Setter TargetName="Previous" Property="Command" Value="{x:Static ScrollBar.PageLeftCommand}"/>
+                <Setter TargetName="Next" Property="Command" Value="{x:Static ScrollBar.PageRightCommand}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/></Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="MutedText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="Foreground" Value="{StaticResource Quiet}"/>
+    </Style>
+    <Style x:Key="PageTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontSize" Value="{StaticResource PageTitleSize}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="SectionTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontSize" Value="{StaticResource SectionTitleSize}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Background" Value="{StaticResource Raised}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="Padding" Value="{StaticResource ControlPadding}"/>
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Edge" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{StaticResource LineWidth}" CornerRadius="{StaticResource ControlRadius}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Quiet}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Edge" Property="Background" Value="{StaticResource Pressed}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Edge" Property="Opacity" Value=".42"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="{StaticResource OnAccent}"/>
+      <Setter Property="Background" Value="{StaticResource Accent}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+    </Style>
+    <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource Quiet}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Margin" Value="0,0,0,5"/>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Margin" Value="{StaticResource ActionGap}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Edge" CornerRadius="{StaticResource ControlRadius}" Background="{StaticResource Raised}"
+                    BorderBrush="{StaticResource Line}" BorderThickness="{StaticResource LineWidth}" Padding="{StaticResource ControlPadding}">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Quiet}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="{StaticResource Accent}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource Panel}"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="Padding" Value="{StaticResource ControlPadding}"/>
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Edge" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{StaticResource LineWidth}" CornerRadius="{StaticResource ControlRadius}" Padding="{TemplateBinding Padding}">
+              <ScrollViewer x:Name="PART_ContentHost"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Quiet}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="CardItem" TargetType="ListBoxItem">
+      <Setter Property="Margin" Value="0,0,10,6"/>
+      <Setter Property="Width" Value="190"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Edge" CornerRadius="{StaticResource CardRadius}" Padding="6"
+                    Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="{StaticResource LineWidth}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="Background" Value="{StaticResource Raised}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="192"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0" Padding="19,24,19,18">
+      <DockPanel LastChildFill="True">
+        <Button x:Name="OpenWeb" DockPanel.Dock="Bottom" Style="{StaticResource NavButton}" Content="Web kataloğu ↗"/>
+        <StackPanel DockPanel.Dock="Top" Margin="3,0,0,34" Orientation="Horizontal" VerticalAlignment="Top">
+          <Image x:Name="Brand" Width="33" Height="33" Margin="0,0,8,0"/>
+          <TextBlock Text="Tify Plus" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel>
+          <Button x:Name="Discover" Style="{StaticResource NavButton}" AutomationProperties.Name="Tema Stüdyosu">
+            <StackPanel Orientation="Horizontal">
+              <Path Width="15" Height="15" Stretch="Uniform" Margin="0,0,10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Data="M2,2H7V7H2Z M10,2H15V7H10Z M2,10H7V15H2Z M10,10H15V15H10Z"/>
+              <TextBlock Text="Tema Stüdyosu"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="Favorites" Style="{StaticResource NavButton}" AutomationProperties.Name="Favoriler">
+            <StackPanel Orientation="Horizontal">
+              <Path Width="15" Height="15" Stretch="Uniform" Margin="0,0,10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Data="M3,2H13V15L8,11L3,15Z"/>
+              <TextBlock Text="Favoriler"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="SystemNav" Style="{StaticResource NavButton}" AutomationProperties.Name="Sistem ve onarım">
+            <StackPanel Orientation="Horizontal">
+              <Path Width="15" Height="15" Stretch="Uniform" Margin="0,0,10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" Data="M1,4H15 M1,8H15 M1,12H15 M5,1V7 M11,5V11 M7,9V15"/>
+              <TextBlock Text="Sistem ve onarım"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <DockPanel Grid.Column="1">
+      <Border DockPanel.Dock="Bottom" Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="23,10">
+        <DockPanel>
+          <Button x:Name="OpenLog" DockPanel.Dock="Right" Style="{StaticResource NavButton}" Margin="12,0,0,0" MinHeight="32" Content="İşlem günlüğü"/>
+          <TextBlock x:Name="Status" VerticalAlignment="Center" Foreground="{StaticResource Quiet}" AutomationProperties.LiveSetting="Polite"/>
+        </DockPanel>
+      </Border>
+      <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="{StaticResource PageMargin}" MaxWidth="1380">
+          <StackPanel x:Name="CatalogPage">
+            <DockPanel Margin="{StaticResource SectionGap}">
+              <Button x:Name="RefreshCatalog" DockPanel.Dock="Right" Content="Kataloğu yenile" VerticalAlignment="Center"/>
+              <TextBlock x:Name="PageTitle" Style="{StaticResource PageTitle}" Text="Tema Stüdyosu" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border x:Name="Feature" Background="{StaticResource FeatureBackdrop}" CornerRadius="{StaticResource FeatureRadius}"
+                    BorderBrush="{StaticResource Line}" BorderThickness="{StaticResource LineWidth}" Padding="{StaticResource PanelPadding}" Margin="{StaticResource SectionGap}">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="3,0,19,0">
+                  <TextBlock x:Name="ThemeGroup" Foreground="{StaticResource Accent}" FontSize="{StaticResource SmallSize}" FontWeight="Bold"/>
+                  <TextBlock x:Name="ThemeName" FontSize="{StaticResource FeatureTitleSize}" FontWeight="SemiBold" Margin="0,1,0,0"/>
+                  <TextBlock x:Name="ThemeAuthor" Style="{StaticResource MutedText}" FontSize="{StaticResource SmallSize}" Margin="0,0,0,10"/>
+                  <TextBlock x:Name="Description" Margin="0,0,0,13"/>
+                  <WrapPanel x:Name="Variants" Margin="0,0,0,3"/>
+                  <WrapPanel>
+                    <Button x:Name="ApplyTheme" Style="{StaticResource PrimaryButton}" Margin="{StaticResource ActionGap}" Content="Temayı uygula"/>
+                    <Button x:Name="Favorite" Margin="{StaticResource ActionGap}" Content="Favoriye ekle"/>
+                  </WrapPanel>
+                  <WrapPanel>
+                    <Button x:Name="UpdateTheme" Style="{StaticResource NavButton}" Margin="{StaticResource ActionGap}" Content="Temayı güncelle"/>
+                    <Button x:Name="ThemeSource" Style="{StaticResource NavButton}" Margin="{StaticResource ActionGap}" Content="Kaynak ↗"/>
+                  </WrapPanel>
+                  <TextBlock x:Name="Compatibility" Style="{StaticResource MutedText}" FontSize="{StaticResource SmallSize}"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="{StaticResource PreviewBackdrop}" CornerRadius="{StaticResource CardRadius}"
+                        BorderBrush="{StaticResource Line}" BorderThickness="{StaticResource LineWidth}" MinHeight="298" ClipToBounds="True">
+                  <Grid>
+                    <Image x:Name="Preview" Stretch="Uniform" Margin="10" MaxHeight="342"/>
+                    <Button x:Name="LargePreview" Content="Büyük ön izleme" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="14"/>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Border>
+            <DockPanel Margin="0,3,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="ResultCount" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,13,0"/>
+                <Button x:Name="PreviousTheme" AutomationProperties.Name="Önceki tema" Content="‹" FontSize="21" Width="38" MinHeight="34" Padding="0" Margin="0,0,6,0"/>
+                <Button x:Name="NextTheme" AutomationProperties.Name="Sonraki tema" Content="›" FontSize="21" Width="38" MinHeight="34" Padding="0"/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource SectionTitle}" Text="Katalog" VerticalAlignment="Center"/>
+            </DockPanel>
+            <DockPanel Margin="0,0,0,13" LastChildFill="True">
+              <WrapPanel x:Name="Filters" DockPanel.Dock="Right" Margin="12,0,0,0">
+                <RadioButton x:Name="FilterAll" Content="Tümü" Tag="" GroupName="Categories" IsChecked="True"/>
+                <RadioButton x:Name="FilterMinimal" Content="Minimal" Tag="minimal" GroupName="Categories"/>
+                <RadioButton x:Name="FilterDark" Content="Koyu" Tag="dark" GroupName="Categories"/>
+                <RadioButton x:Name="FilterColor" Content="Renkli" Tag="colorful" GroupName="Categories"/>
+              </WrapPanel>
+              <Grid VerticalAlignment="Top">
+                <TextBox x:Name="Search" MaxLength="100" AutomationProperties.Name="Tema, renk veya geliştirici ara"/>
+                <TextBlock x:Name="SearchHint" Text="Tema, renk veya geliştirici ara" IsHitTestVisible="False"
+                           VerticalAlignment="Center" Margin="14,0,12,0" Style="{StaticResource MutedText}"/>
+              </Grid>
+            </DockPanel>
+            <TextBlock x:Name="Empty" Style="{StaticResource MutedText}" Visibility="Collapsed" Margin="{StaticResource PanelPadding}"/>
+            <ListBox x:Name="ThemeList" AutomationProperties.Name="Temalar" BorderThickness="0" Background="Transparent"
+                     ItemContainerStyle="{StaticResource CardItem}" ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled" Padding="0">
+              <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel>
+                    <Image Source="{Binding Thumbnail}" Height="91" Stretch="UniformToFill"/>
+                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="15" Margin="7,7,7,1"/>
+                    <TextBlock Text="{Binding ColorCount}" Style="{StaticResource MutedText}" FontSize="{StaticResource SmallSize}" Margin="7,0,7,6"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+          <StackPanel x:Name="SystemPage" Visibility="Collapsed">
+            <TextBlock Style="{StaticResource PageTitle}" Text="Sistem ve onarım" Margin="{StaticResource SectionGap}"/>
+            <UniformGrid Columns="3" Margin="{StaticResource SectionGap}">
+              <Border Background="{StaticResource Panel}" CornerRadius="{StaticResource CardRadius}" Padding="{StaticResource PanelPadding}" Margin="0,0,9,0">
+                <StackPanel><TextBlock Text="Spotify" FontWeight="SemiBold"/><TextBlock x:Name="SpotifyState" Style="{StaticResource MutedText}" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Background="{StaticResource Panel}" CornerRadius="{StaticResource CardRadius}" Padding="{StaticResource PanelPadding}" Margin="0,0,9,0">
+                <StackPanel><TextBlock Text="Spicetify CLI" FontWeight="SemiBold"/><TextBlock x:Name="CliState" Style="{StaticResource MutedText}" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+              <Border Background="{StaticResource Panel}" CornerRadius="{StaticResource CardRadius}" Padding="{StaticResource PanelPadding}">
+                <StackPanel><TextBlock Text="Marketplace" FontWeight="SemiBold"/><TextBlock x:Name="MarketState" Style="{StaticResource MutedText}" Margin="0,8,0,0"/></StackPanel>
+              </Border>
+            </UniformGrid>
+            <Border Background="{StaticResource Panel}" CornerRadius="{StaticResource CardRadius}" Padding="{StaticResource PanelPadding}" Margin="{StaticResource SectionGap}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Otomatik onarım"/>
+                <TextBlock x:Name="RepairState" Foreground="{StaticResource Accent}" Margin="0,4,0,4"/>
+                <TextBlock Style="{StaticResource MutedText}" Text="Windows oturum açılışında ve beş dakikada bir kontrol eder. Spotify açıkken bekler." Margin="0,0,0,13"/>
+                <WrapPanel>
+                  <Button x:Name="EnableRepair" Style="{StaticResource PrimaryButton}" Margin="{StaticResource ActionGap}" Content="Otomatik onarımı aç"/>
+                  <Button x:Name="RepairNow" Margin="{StaticResource ActionGap}" Content="Şimdi onar"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="{StaticResource Panel}" CornerRadius="{StaticResource CardRadius}" Padding="{StaticResource PanelPadding}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource SectionTitle}" Text="Kurulum ve yedekler" Margin="0,0,0,13"/>
+                <WrapPanel>
+                  <Button x:Name="UpdateCli" Margin="{StaticResource ActionGap}" Content="Spicetify’ı kur veya güncelle"/>
+                  <Button x:Name="UpdateMarketplace" Margin="{StaticResource ActionGap}" Content="Marketplace’i kur veya güncelle"/>
+                  <Button x:Name="BackupSettings" Margin="{StaticResource ActionGap}" Content="Ayarları yedekle"/>
+                  <Button x:Name="OpenBackups" Margin="{StaticResource ActionGap}" Content="Yedekleri aç"/>
+                  <Button x:Name="RestoreSpotify" Margin="{StaticResource ActionGap}" Content="Özgün görünümü geri yükle"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+    </DockPanel>
+  </Grid>
+</Window>

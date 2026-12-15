@@ -33,11 +33,15 @@ Spotify OAuth 2.0 with PKCE handles account authorization. Tify Plus never recei
 
 Extract the ZIP and double-click **TifyPlus.exe**. The desktop app supports Windows 10/11 and the installer version of Spotify from its website. Run Spotify once, then close it before applying a theme. The app checks Spicetify’s published Windows compatibility range and shows each theme’s compatibility separately.
 
+Theme Studio opens directly in the Windows app. PowerShell runs in the background for operations such as catalog refresh, theme application, and repair.
+
 Refresh the catalog to download updates published on the website. Updating an installed theme preserves its active color scheme. You can back up settings from the app and opt into automatic repair through Windows Task Scheduler. Automatic repair waits while Spotify is open. Restoring the original appearance pauses repair.
 
 ## Local development
 
 `npm run build` builds the site and writes the Windows package to `dist/downloads/TifyPlus-Desktop.zip`. The shared catalog lives in `public/theme-catalog/`. Increase the catalog serial and update file hashes when publishing catalog changes. Run `scripts/test-desktop.ps1` in Windows PowerShell 5.1 after building to check the package on isolated files.
+
+When changing the C# interface, rebuild the Windows executable with `scripts/build-windows-launcher.ps1`. Run `scripts/test-desktop-ui.ps1` to verify the packaged interface.
 
 ```bash
 git clone https://github.com/byspacex/tifyplus.git
