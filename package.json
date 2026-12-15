@@ -1,6 +1,7 @@
 {
   "name": "tify-plus",
   "version": "1.0.0",
+  "type": "module",
   "description": "Spotify Playlist Analyzer & Smart Matcher Web App",
   "main": "index.html",
   "scripts": {
@@ -8,7 +9,9 @@
     "build": "vite build && npm run package:desktop",
     "package:desktop": "node scripts/package-desktop.mjs",
     "preview": "vite preview",
-    "test:spotify-player": "node scripts/test-spotify-player.mjs"
+    "test:spotify-player": "node scripts/test-spotify-player.mjs",
+    "test:library-rules": "node scripts/test-library-rules.mjs",
+    "test:operation-executor": "node scripts/test-operation-executor.mjs"
   },
   "devDependencies": {
     "fflate": "^0.8.4",
