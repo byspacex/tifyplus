@@ -161,13 +161,20 @@ function Install-Theme($Context, [string]$Id, [int]$VariantIndex, [bool]$UpdateO
     if ($scheme -notmatch '^[A-Za-z0-9][A-Za-z0-9 -]{0,60}$') { throw 'Renk seçeneği geçersiz.' }
     $themeFolder = Join-Path $selection.Root $Id
     $themeName = 'TifyPlus-' + $Id
-    $target = Join-Path $Context.ConfigRoot "Themes\$themeName"
+    $currentTheme = Get-IniValue $Context.Config 'Setting' 'current_theme'
+    $marketTheme = Join-Path $Context.ConfigRoot 'Themes\marketplace'
+    $marker = Join-Path $marketTheme 'tifyplus-theme.txt'
+    $marketId = if (Test-Path -LiteralPath $marker -PathType Leaf) { (Get-Content -LiteralPath $marker -Raw).Trim() } else { '' }
+    $active = $currentTheme -eq $themeName -or ($currentTheme -eq 'marketplace' -and $marketId -ceq $Id)
+    $useMarketplace = (Test-MarketplaceEnabled $Context) -and (-not $UpdateOnly -or $active)
+    $target = if ($useMarketplace) { $marketTheme } else { Join-Path $Context.ConfigRoot "Themes\$themeName" }
+    $targetName = if ($useMarketplace) { 'marketplace' } else { $themeName }
     $installed = Test-Path -LiteralPath $target -PathType Container
-    if ($UpdateOnly -and -not $installed) { throw 'Önce seçilen temayı uygulayın.' }
-    $active = (Get-IniValue $Context.Config 'Setting' 'current_theme') -eq $themeName
+    if ($UpdateOnly -and -not ($installed -or $active)) { throw 'Önce seçilen temayı uygulayın.' }
     if ($UpdateOnly -and $active) {
         $currentScheme = Get-IniValue $Context.Config 'Setting' 'color_scheme'
         if ($currentScheme -notin $theme.variants.scheme) { throw 'Bu güncellemede etkin renk bulunamadı. Uygulamak için bir renk seçin.' }
+        $scheme = $currentScheme
     }
     $payload = @('user.css', 'color.ini', 'LICENSE.txt')
     if ($UpdateOnly) {
@@ -176,23 +183,37 @@ function Install-Theme($Context, [string]$Id, [int]$VariantIndex, [bool]$UpdateO
             -not (Test-Path -LiteralPath $file -PathType Leaf) -or
             (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $theme.files.PSObject.Properties[$_].Value
         }
-        if (-not $changed) { return 'Current' }
+        if (-not $changed -and (-not $useMarketplace -or $marketId -ceq $Id)) { return 'Current' }
     }
     $stage = Join-Path $script:Temp 'theme-stage'
     if ($installed) { Copy-Item -LiteralPath $target -Destination $stage -Recurse }
     else { New-Item -ItemType Directory -Path $stage | Out-Null }
+    if ($useMarketplace) {
+        # Marketplace loads user.css as its fallback. It removes that link when
+        # a Marketplace theme is active, then restores it when that theme is removed.
+        if (-not $marketId -and $installed) {
+            $original = Join-Path $stage 'tifyplus-original'
+            New-Item -ItemType Directory -Path $original -Force | Out-Null
+            foreach ($name in $payload) {
+                $existing = Join-Path $target $name
+                if (Test-Path -LiteralPath $existing -PathType Leaf) {
+                    Copy-Item -LiteralPath $existing -Destination $original -Force
+                }
+            }
+        }
+        Set-Content -LiteralPath (Join-Path $stage 'tifyplus-theme.txt') -Value $Id -Encoding ASCII
+    }
     foreach ($name in $payload) {
         $file = Join-Path $themeFolder $name
         Assert-ThemeFile $theme $name $file
         Copy-Item -LiteralPath $file -Destination $stage -Force
     }
     Set-Replacement $stage $target 'theme-previous'
-    if ($UpdateOnly) {
-        if ($active) { return 'Apply' }
-        return 'Updated'
+    if ($UpdateOnly -and -not $active) { return 'Updated' }
+    if (-not $UpdateOnly -or $currentTheme -ne $targetName) {
+        Invoke-Spice $Context @('config', 'current_theme', $targetName, 'color_scheme', $scheme, 'inject_css', '1', 'replace_colors', '1')
     }
-    Invoke-Spice $Context @('config', 'current_theme', $themeName, 'color_scheme', $scheme, 'inject_css', '1', 'replace_colors', '1')
-    if ((Get-IniValue $Context.Config 'Setting' 'current_theme') -ne $themeName -or (Get-IniValue $Context.Config 'Setting' 'color_scheme') -ne $scheme) {
+    if ((Get-IniValue $Context.Config 'Setting' 'current_theme') -ne $targetName -or (Get-IniValue $Context.Config 'Setting' 'color_scheme') -ne $scheme) {
         throw 'Spicetify seçilen tema ayarını kaydetmedi.'
     }
     'Apply'

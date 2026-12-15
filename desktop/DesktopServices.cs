@@ -96,6 +96,10 @@ internal sealed class DesktopServices
         string exe = Path.Combine(spotify, "Spotify.exe");
         string currentTheme = Setting(ini, "Setting", "current_theme");
         string color = Setting(ini, "Setting", "color_scheme");
+        string marketFallback = Path.Combine(config, "Themes", "marketplace", "tifyplus-theme.txt");
+        string appearanceName = currentTheme;
+        if (currentTheme == "marketplace" && File.Exists(marketFallback))
+            appearanceName = "Tify Plus / " + File.ReadAllText(marketFallback).Trim();
         bool marketFiles = File.Exists(Path.Combine(config, "CustomApps", "marketplace", "index.js"));
         bool marketEnabled = Setting(ini, "AdditionalOptions", "custom_apps").Split('|').Contains("marketplace");
         string appStatus = "Kurulum bulunamadı";
@@ -108,7 +112,7 @@ internal sealed class DesktopServices
             appStatus = "Sürüm " + (String.IsNullOrWhiteSpace(version) ? "okunamadı" : version);
             string appearance = File.Exists(Path.Combine(spotify, "Apps", "xpui.spa"))
                 ? "Özgün görünüm"
-                : String.IsNullOrEmpty(currentTheme) ? "Görünüm durumu bilinmiyor" : currentTheme + " · " + color;
+                : String.IsNullOrEmpty(currentTheme) ? "Görünüm durumu bilinmiyor" : appearanceName + " · " + color;
             appStatus += Environment.NewLine + appearance;
         }
         var processes = Process.GetProcessesByName("Spotify");

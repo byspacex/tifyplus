@@ -48,7 +48,8 @@ function Expand-ThemeCatalog([string]$Zip, [string]$Destination) {
         foreach ($theme in $catalog.themes) {
             $id = [string]$theme.id
             if ($id -cnotmatch '^[a-z][a-z0-9-]{0,35}$' -or $seen.ContainsKey($id) -or
-                $theme.source -cnotmatch '^https://github\.com/spicetify/spicetify-themes/tree/[a-f0-9]{40}/[A-Za-z0-9_-]+$' -or
+                $theme.source -cnotmatch '^https://github\.com/(spicetify/spicetify-themes|byspacex/tifyplus)/tree/[a-f0-9]{40}/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$' -or
+                ($theme.collection -and $theme.collection -notin @('marketplace', 'community', 'tifyplus')) -or
                 $theme.compatibility -notin @('unverified', 'outdated') -or @($theme.variants).Count -notin (1..25)) {
                 throw 'Tema kaynağı veya kimliği geçersiz.'
             }
