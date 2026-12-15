@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spotify için Spicetify temalarını keşfet, renkleri ön izle ve Windows için Tify Plus’ı indir.">
+  <title>Tema Stüdyosu · Tify Plus</title>
+  <link rel="canonical" href="https://tifyplus.com/themes/">
+  <link rel="icon" type="image/svg+xml" href="/brand/tify-plus-mark.svg">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/theme-init.js"></script>
+</head>
+<body class="theme-studio">
+  <header class="catalog-header">
+    <nav class="catalog-wrap catalog-nav" aria-label="Tify Plus">
+      <a class="catalog-brand" href="/?lang=tr" id="home">
+        <img src="/brand/tify-plus-mark.svg" alt="" width="32" height="32">
+        Tify Plus
+      </a>
+      <div class="catalog-nav-actions">
+        <a href="/?lang=tr#landingHeroSection" id="playlist" data-copy="playlist">Çalma Listesi Stüdyosu</a>
+        <a href="?lang=en" id="language" hreflang="en" lang="en">English</a>
+      </div>
+    </nav>
+  </header>
+  <main class="catalog-wrap">
+    <section class="catalog-hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title" data-copy="title">Tema Stüdyosu</h1>
+        <p data-copy="intro">Spotify masaüstünü kişiselleştir. Gerçek ekran görüntülerini ve renkleri keşfet, seçtiğin temayı Windows uygulamasından uygula.</p>
+        <a class="catalog-button catalog-primary" href="/downloads/TifyPlus-Desktop.zip" download>
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <span data-copy="download">Windows için indir</span>
+        </a>
+        <small data-copy="requirements">ZIP · Windows 10/11 · Spotify’ın web sürümü</small>
+      </div>
+      <figure class="catalog-hero-preview">
+        <img src="/theme-catalog/flow/violet.jpg" alt="" width="1024" height="630" fetchpriority="high">
+        <figcaption>Flow / Violet</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="catalog-title" class="catalog-section">
+      <div class="catalog-section-heading">
+        <h2 id="catalog-title" data-copy="catalog">Tema kataloğu</h2>
+        <p id="catalog-status" role="status"></p>
+      </div>
+      <div class="catalog-controls">
+        <label>
+          <span data-copy="search">Tema veya geliştirici</span>
+          <input id="search" type="search" autocomplete="off" maxlength="100" placeholder="Flow, Matte…">
+        </label>
+        <label>
+          <span data-copy="category">Kategori</span>
+          <select id="category">
+            <option value="" data-copy="all">Tümü</option>
+            <option value="minimal" data-copy="minimal">Minimal</option>
+            <option value="dark" data-copy="dark">Koyu</option>
+            <option value="colorful" data-copy="colorful">Renkli</option>
+          </select>
+        </label>
+        <button id="favorites" class="catalog-button" type="button" aria-pressed="false">
+          <i class="fa-regular fa-bookmark" aria-hidden="true"></i> <span data-copy="favorites">Favoriler</span>
+        </button>
+      </div>
+      <ul id="theme-grid" class="theme-grid" aria-busy="true"></ul>
+      <p id="catalog-error" class="catalog-notice" role="alert" hidden></p>
+      <button id="retry" type="button" class="catalog-button" data-copy="retry" hidden>Tekrar dene</button>
+      <noscript>Tema kataloğunu açmak için JavaScript’i etkinleştir. Enable JavaScript to browse the theme catalog.</noscript>
+    </section>
+  </main>
+  <footer class="catalog-footer">
+    <div class="catalog-wrap">
+      <span data-copy="footer">Tify Plus bağımsız bir açık kaynak projesidir.</span>
+      <a href="https://github.com/byspacex/tifyplus">GitHub</a>
+    </div>
+  </footer>
+  <dialog id="preview" class="theme-dialog" aria-labelledby="preview-title">
+    <div class="dialog-heading">
+      <div><h2 id="preview-title"></h2><p id="preview-author"></p></div>
+      <form method="dialog"><button class="catalog-button" data-copy="close" autofocus>Kapat</button></form>
+    </div>
+    <img id="preview-image" alt="">
+    <p id="preview-description"></p>
+    <p id="preview-compatibility" class="catalog-notice"></p>
+    <div class="dialog-actions">
+      <label><span data-copy="color">Renk seçeneği</span> <select id="variant"></select></label>
+      <a id="source" href="https://github.com/spicetify/spicetify-themes" data-copy="source">GitHub kaynağı</a>
+    </div>
+  </dialog>
+  <script type="module" src="./catalog.js"></script>
+</body>
+</html>

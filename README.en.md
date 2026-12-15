@@ -6,6 +6,8 @@
 
 **Live app:** [tifyplus.com/?lang=en](https://tifyplus.com/?lang=en)
 
+[Playlist Studio](https://tifyplus.com/?lang=en#landingHeroSectionEn) · [Theme Studio](https://tifyplus.com/themes/?lang=en) · [Windows ZIP](https://tifyplus.com/downloads/TifyPlus-Desktop.zip)
+
 ![Tify Plus global introduction](public/brand/tify-plus-social-en-1200x630.png)
 
 ## What it does
@@ -27,7 +29,15 @@ Spotify OAuth 2.0 with PKCE handles account authorization. Tify Plus never recei
 2. Choose **Continue with Spotify** and review the permissions on Spotify's official screen.
 3. Open a playlist in your personal workspace to explore or organize it.
 
+## Theme Studio for Windows
+
+Extract the ZIP and double-click **TifyPlus.exe**. The desktop app supports Windows 10/11 and the installer version of Spotify from its website. Run Spotify once, then close it before applying a theme. The app checks Spicetify’s published Windows compatibility range and shows each theme’s compatibility separately.
+
+Refresh the catalog to download updates published on the website. Updating an installed theme preserves its active color scheme. You can back up settings from the app and opt into automatic repair through Windows Task Scheduler. Automatic repair waits while Spotify is open. Restoring the original appearance pauses repair.
+
 ## Local development
+
+`npm run build` builds the site and writes the Windows package to `dist/downloads/TifyPlus-Desktop.zip`. The shared catalog lives in `public/theme-catalog/`. Increase the catalog serial and update file hashes when publishing catalog changes. Run `scripts/test-desktop.ps1` in Windows PowerShell 5.1 after building to check the package on isolated files.
 
 ```bash
 git clone https://github.com/byspacex/tifyplus.git
