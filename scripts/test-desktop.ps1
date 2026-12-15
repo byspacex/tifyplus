@@ -33,6 +33,10 @@ try {
             New-Item -ItemType Directory -Force -Path (Join-Path $Context.Apps 'xpui') | Out-Null
             Set-Content -LiteralPath (Join-Path $Context.Apps 'xpui\index.html') -Value 'spicetify'
         }
+        if ($Commands -contains 'restore') {
+            Remove-Item -LiteralPath (Join-Path $Context.Apps 'xpui\index.html')
+            Set-Content -LiteralPath (Join-Path $Context.Apps 'xpui.spa') -Value 'stock'
+        }
         if ($script:simulateFailure) {
             Set-Content -LiteralPath (Join-Path $Context.Apps 'partial-write') -Value 'incomplete'
             throw 'Simulated CLI failure'
@@ -86,6 +90,23 @@ try {
     Assert-Test (((Get-IniValue $config 'Setting' 'current_theme') -eq 'Existing') -and
         (Get-ClientState $context) -eq 'Stock' -and
         -not (Test-Path (Join-Path $apps 'partial-write')) -and -not (Test-Path $targetCss)) 'rollback restores files and config, including on retry'
+
+    $script:Temp = Join-Path $base 'retry-transaction'
+    $script:Replacements.Clear()
+    $script:Snapshots.Clear()
+    $script:ApplyStarted = $false
+    $script:simulateFailure = $false
+    $settings = Get-Content -LiteralPath $config -Raw
+    Invoke-Apply $context 'Stock' $false
+    Assert-Test (((Get-ClientState $context) -eq 'Patched') -and
+        (Get-Content -LiteralPath $config -Raw) -eq $settings) 'repair reapplies customization with existing preferences'
+
+    $script:Temp = Join-Path $base 'restore-transaction'
+    $script:Snapshots.Clear()
+    $script:ApplyStarted = $false
+    Restore-SpotifyAppearance $context 'Patched'
+    Assert-Test (((Get-ClientState $context) -eq 'Stock') -and
+        (Get-Content -LiteralPath $config -Raw) -eq $settings) 'original Spotify appearance restored with settings preserved'
 } finally {
     if ((Test-Path -LiteralPath $fixture) -and (Get-Item -LiteralPath $fixture).FullName -eq $fixture) {
         [IO.Directory]::Delete($fixture, $true)

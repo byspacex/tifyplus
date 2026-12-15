@@ -295,6 +295,17 @@ function Invoke-Apply($Context, [string]$State, [bool]$UpdatedCli) {
     }
 }
 
+function Restore-SpotifyAppearance($Context, [string]$State) {
+    if ($State -ne 'Stock') {
+        Save-DirectorySnapshot $Context.Apps 'apps-snapshot'
+        if (Get-Process -Name Spotify -ErrorAction SilentlyContinue) { throw 'Spotify açık. Önce Spotifyʼı kapatın.' }
+        $script:ApplyStarted = $true
+        Write-RecoveryJournal
+        Invoke-Spice $Context @('--no-restart', 'restore')
+    }
+    if ((Get-ClientState $Context) -ne 'Stock') { throw 'Özgün görünümün geri yüklendiği doğrulanamadı.' }
+}
+
 function Undo-Changes($Journal) {
     if ($Journal.applyStarted -and (Get-Process -Name Spotify -ErrorAction SilentlyContinue)) {
         throw 'Spotify yeniden açıldığı için geri alma ertelendi.'
@@ -403,14 +414,7 @@ try {
     if ($hadConfig) { Copy-Item -LiteralPath $context.Config -Destination $configSnapshot }
     $configTracked = $true
     if ($Action -eq 'Restore') {
-        if ($initialState -ne 'Stock') {
-            Save-DirectorySnapshot $context.Apps 'apps-snapshot'
-            if (Get-Process -Name Spotify -ErrorAction SilentlyContinue) { throw 'Spotify açık. Önce Spotifyʼı kapatın.' }
-            $script:ApplyStarted = $true
-            Write-RecoveryJournal
-            Invoke-Spice $context @('--no-restart', 'restore')
-        }
-        if ((Get-ClientState $context) -ne 'Stock') { throw 'Özgün görünümün geri yüklendiği doğrulanamadı.' }
+        Restore-SpotifyAppearance $context $initialState
         [IO.File]::WriteAllText($pauseFile, (Get-Date -Format o))
         $message = 'Spotify özgün görünümüne döndürüldü.'
         return
