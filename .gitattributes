@@ -1,0 +1,4 @@
+/desktop/** text=auto eol=lf
+/desktop/*.exe binary
+/public/theme-catalog/** -text
+/public/theme-catalog/**/color.ini whitespace=-blank-at-eol

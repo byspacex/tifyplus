@@ -15,3 +15,18 @@
 
 /index.html
   Cache-Control: no-store, no-cache, must-revalidate
+
+/themes/
+  Cache-Control: no-cache
+
+/theme-catalog/*
+  Cache-Control: public, max-age=3600
+
+/theme-catalog/catalog.json
+  Cache-Control: no-cache
+
+/downloads/*
+  Cache-Control: no-cache
+
+/downloads/TifyPlus-Desktop.zip
+  Content-Disposition: attachment; filename="TifyPlus-Desktop.zip"

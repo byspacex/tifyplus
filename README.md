@@ -10,6 +10,8 @@
 
 **Canlı uygulama:** [https://tifyplus.com/](https://tifyplus.com/)
 
+[Çalma Listesi Stüdyosu](https://tifyplus.com/?lang=tr#landingHeroSection) · [Tema Stüdyosu](https://tifyplus.com/themes/?lang=tr) · [Windows ZIP](https://tifyplus.com/downloads/TifyPlus-Desktop.zip)
+
 ![Tify Plus Türkçe tanıtım görseli](public/brand/tify-plus-social-tr-1200x630.png)
 
 ## Ne işe yarar?
@@ -39,7 +41,15 @@ Tify Plus, Spotify müzik arşivini tek bir kişisel çalışma alanında daha a
 
 > Tam parça oynatma ve Web Playback SDK özellikleri için Spotify Premium gerekebilir. Desteklenmeyen tarayıcı veya hesaplarda uygulama Spotify'ın resmî gömülü oynatıcısını ya da Spotify uygulamasını kullanabilir.
 
+## Windows Tema Stüdyosu
+
+ZIP’i tamamen çıkarıp **TifyPlus.exe** dosyasına çift tıklayın. Windows 10/11’de Spotify’ın web sitesinden yüklenen masaüstü sürümü desteklenir. Spotify’ı en az bir kez açın ve tema uygulamadan önce kapatın. Uygulama Spicetify’ın resmî Windows uyumluluk aralığını kontrol eder. Tema için uyumluluk bilgisi ayrı gösterilir.
+
+**Kataloğu yenile** seçeneği web’de yayımlanan kataloğu indirir. **Kurulu temayı güncelle** etkin rengi koruyarak seçilen temanın dosyalarını yeniler. **Ayarları yedekle** seçeneği ayarların bir kopyasını kaydeder. Otomatik onarım Windows oturumunda Görev Zamanlayıcı ile çalışır. Spotify açıkken bekler. **Spotify görünümünü sıfırla** özgün görünümü geri yükler ve otomatik onarımı durdurur.
+
 ## Yerel geliştirme
+
+`npm run build` web sitesini ve iki ZIP’i `dist/` altında üretir. Windows paketi `dist/downloads/TifyPlus-Desktop.zip` yolundadır. Kaynak katalog `public/theme-catalog/` klasöründedir. Katalog değiştiğinde `catalog.json` içindeki seri numarasını artırın ve güncellenen dosyaların SHA-256 özetlerini kaydedin. Windows testini, paket üretildikten sonra Windows PowerShell 5.1 ile `scripts/test-desktop.ps1` üzerinden çalıştırabilirsiniz.
 
 Gereksinimler: güncel Node.js ve npm.
 

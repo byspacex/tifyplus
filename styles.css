@@ -1314,14 +1314,14 @@ body::before {
   font: 760 10px/1.2 var(--f-mono);
   letter-spacing: .17em;
 }
-.landing-copy h1 {
+.landing-copy .landing-playlist-title {
   margin: 24px 0 26px;
   color: var(--text);
   font: 820 clamp(54px, 6.1vw, 92px)/.96 var(--f-display);
   letter-spacing: -.068em;
   text-wrap: balance;
 }
-.landing-copy h1 em { color: var(--lime); font-style: normal; }
+.landing-copy .landing-playlist-title em { color: var(--lime); font-style: normal; }
 .landing-copy > p {
   max-width: 650px;
   color: #a3adb8;
@@ -1454,7 +1454,7 @@ body::before {
   --landing-hairline: rgba(153, 169, 177, .18);
 }
 .landing-hero { gap: clamp(38px, 5vw, 82px); }
-.landing-copy h1 { font-size: clamp(48px, 5.45vw, 80px); max-width: 15ch; }
+.landing-copy .landing-playlist-title { font-size: clamp(48px, 5.45vw, 80px); max-width: 15ch; }
 .landing-copy > p { max-width: 58ch; }
 .landing-provider-rail { display: block; max-width: 450px; }
 .provider-spotify { width: 100%; grid-template-columns: 34px minmax(0, 1fr) auto; min-height: 76px; }
@@ -1565,7 +1565,7 @@ body[data-session="landing"] #btnConnectSpotify { border-radius:5px; clip-path:p
   .landing-view { padding: 0 0 68px; }
   .landing-hero { gap: 44px; padding: 58px 2px 62px; }
   .landing-kicker { font-size: 8px; letter-spacing: .13em; }
-  .landing-copy h1 { margin: 20px 0; font-size: clamp(42px, 12.7vw, 58px); line-height: .98; letter-spacing: -.06em; }
+  .landing-copy .landing-playlist-title { margin: 20px 0; font-size: clamp(42px, 12.7vw, 58px); line-height: .98; letter-spacing: -.06em; }
   .landing-copy > p { font-size: 15px; line-height: 1.65; }
   .landing-provider-rail { grid-template-columns:1fr; }
   .provider-connect { min-height:72px; }
@@ -1607,7 +1607,7 @@ body[data-session="landing"] #btnConnectSpotify { border-radius:5px; clip-path:p
   .landing-faq { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 720px) {
-  .landing-copy h1 { max-width: 13ch; }
+  .landing-copy .landing-playlist-title { max-width: 13ch; }
   .landing-console { padding: 20px 16px; }
   .console-orbit { width: 180px; height: 180px; margin: 20px auto; }
   .console-core { width: 112px; height: 112px; }
@@ -4157,8 +4157,8 @@ body[data-session="landing"] .aurora { opacity: .25; }
   gap: clamp(42px, 6vw, 96px);
   padding: clamp(54px, 6vw, 86px) 0 96px;
 }
-.landing-copy h1 { max-width: 13ch; margin: 22px 0 26px; font-size: clamp(62px, 6.5vw, 104px); line-height: .96; letter-spacing: -.072em; }
-.landing-view-en .landing-copy h1 { max-width: 14ch; }
+.landing-copy .landing-playlist-title { max-width: 13ch; margin: 22px 0 26px; font-size: clamp(62px, 6.5vw, 104px); line-height: .96; letter-spacing: -.072em; }
+.landing-view-en .landing-copy .landing-playlist-title { max-width: 14ch; }
 .landing-copy > p { color: var(--intro-muted); max-width: 48ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; }
 .landing-provider-label { margin-top: 42px; color: var(--intro-muted); font-size: 9px; }
 .provider-spotify { min-height: 82px; padding: 15px 20px; background: var(--intro-surface); border: 1px solid var(--intro-border); box-shadow: none; }
@@ -4219,7 +4219,7 @@ html[data-theme="light"] .landing-capability-rail span { color: var(--intro-mute
 }
 @media (max-width: 720px) {
   .landing-hero { padding: 44px 2px 62px; }
-  .landing-copy h1, .landing-view-en .landing-copy h1 { max-width: 11ch; font-size: clamp(44px, 12vw, 62px); }
+  .landing-copy .landing-playlist-title, .landing-view-en .landing-copy .landing-playlist-title { max-width: 11ch; font-size: clamp(44px, 12vw, 62px); }
   .landing-copy > p { font-size: 15px; }
   .landing-console { min-height: 0; padding: 20px; }
   .console-editorial { padding: 26px 0 20px; }
@@ -4249,8 +4249,8 @@ html[data-theme="light"] .landing-capability-rail span { color: var(--intro-mute
 .landing-view-en .landing-hero { grid-template-columns: 1fr; gap: 62px; min-height: 0; padding: 94px 0 96px; }
 .landing-view-en .landing-copy { max-width: none; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(320px,.85fr); column-gap: clamp(50px, 8vw, 150px); align-items: start; }
 .landing-view-en .landing-kicker { grid-column: 1 / -1; color: var(--cyan); }
-.landing-view-en .landing-copy h1 { grid-column: 1; grid-row: 2 / 6; max-width: 11ch; margin: 38px 0 0; color: var(--text); font-size: clamp(64px, 8vw, 118px); }
-.landing-view-en .landing-copy h1 em { color: var(--lime); }
+.landing-view-en .landing-copy .landing-playlist-title { grid-column: 1; grid-row: 2 / 6; max-width: 11ch; margin: 38px 0 0; color: var(--text); font-size: clamp(64px, 8vw, 118px); }
+.landing-view-en .landing-copy .landing-playlist-title em { color: var(--lime); }
 .landing-view-en .landing-copy > p { grid-column: 2; grid-row: 2; margin-top: 50px; color: var(--intro-muted); max-width: 38ch; font-size: 19px; }
 .landing-view-en .landing-provider-label { grid-column: 2; grid-row: 3; margin-top: 22px; color: var(--intro-muted); }
 .landing-view-en .landing-provider-rail { grid-column: 2; grid-row: 4; width: 100%; max-width: 480px; }
@@ -4309,16 +4309,16 @@ html[data-theme="light"] .landing-view-en .console-topline { color: #9ba9b5; }
 body[data-intro-locale="en"] .aurora { opacity: .07; }
 @media (max-width: 900px) {
   .landing-view-en .landing-copy { grid-template-columns: 1fr; }
-  .landing-view-en .landing-copy h1, .landing-view-en .landing-copy > p,
+  .landing-view-en .landing-copy .landing-playlist-title, .landing-view-en .landing-copy > p,
   .landing-view-en .landing-provider-label, .landing-view-en .landing-provider-rail,
   .landing-view-en .landing-actions, .landing-view-en .landing-trust-line { grid-column: 1; grid-row: auto; }
-  .landing-view-en .landing-copy h1 { max-width: 12ch; margin: 30px 0 0; }
+  .landing-view-en .landing-copy .landing-playlist-title { max-width: 12ch; margin: 30px 0 0; }
   .landing-view-en .landing-copy > p { margin-top: 24px; }
   .landing-view-en .landing-trust-line { margin-top: 34px; }
 }
 @media (max-width: 720px) {
   .landing-view-en .landing-hero { padding: 54px 2px 70px; gap: 40px; }
-  .landing-view-en .landing-copy h1 { font-size: clamp(48px, 12vw, 65px); }
+  .landing-view-en .landing-copy .landing-playlist-title { font-size: clamp(48px, 12vw, 65px); }
   .landing-view-en .landing-console { display: block; padding: 22px; }
   .landing-view-en .console-editorial { padding: 28px 0 10px; }
   .landing-view-en .console-editorial strong { font-size: 34px; }

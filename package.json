@@ -5,11 +5,13 @@
   "main": "index.html",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "vite build",
+    "build": "vite build && npm run package:desktop",
+    "package:desktop": "node scripts/package-desktop.mjs",
     "preview": "vite preview",
     "test:spotify-player": "node scripts/test-spotify-player.mjs"
   },
   "devDependencies": {
+    "fflate": "^0.8.4",
     "vite": "^8.2.1"
   },
   "dependencies": {

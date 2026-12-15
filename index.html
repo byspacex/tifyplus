@@ -17,6 +17,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://sdk.scdn.co https://open.spotify.com https://embed-cdn.spotifycdn.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://musicbrainz.org https://*.spotify.com https://*.scdn.co https://*.spotifycdn.com wss://*.spotify.com; media-src 'self' blob: https://*.scdn.co https://*.spotifycdn.com; worker-src 'self' blob:; frame-src https://sdk.scdn.co https://*.spotify.com; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.spotify.com; upgrade-insecure-requests">
   <title>Tify Plus — Kişisel Spotify Kütüphanesi</title>
 
+  <link rel="stylesheet" href="/studio.css">
   <link rel="canonical" href="https://tifyplus.com/">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/brand/tify-plus-mark.svg">
@@ -437,10 +438,27 @@
     </div>
 
     <main id="landingView" class="landing-view">
+      <section class="studio-entry" aria-labelledby="studioHeading">
+        <h1 id="studioHeading">Spotify için iki stüdyo</h1>
+        <div class="studio-entry-grid">
+          <a class="studio-entry-card studio-entry-playlist" href="#landingHeroSection">
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+            <h2>Çalma Listesi Stüdyosu</h2>
+            <p>Listelerini analiz et, tekrarları bul, düzenle ve oynat.</p>
+            <span>Stüdyoya git <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="studio-entry-card studio-entry-theme" href="/themes/?lang=tr">
+            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+            <h2>Tema Stüdyosu</h2>
+            <p>Spotify temalarını keşfet ve Windows’ta uygula.</p>
+            <span>Temaları keşfet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      </section>
       <section class="landing-hero" id="landingHeroSection" aria-labelledby="landingTitle">
         <div class="landing-copy">
           <span class="landing-kicker">TIFY PLUS / KİŞİSEL MÜZİK STÜDYOSU</span>
-          <h1 id="landingTitle">Listelerini<br><em>yeniden keşfet.</em></h1>
+          <h2 id="landingTitle" class="landing-playlist-title">Listelerini<br><em>yeniden keşfet.</em></h2>
           <p>Tekrar eden parçaları bul, listelerin arasındaki bağı gör ve müzik arşivini kendi kurallarınla yönet. Hepsi tek çalışma alanında.</p>
           <div class="landing-provider-label"><span>SPOTIFY KÜTÜPHANENİZİ BAĞLAYIN</span><i></i></div>
           <div class="landing-provider-rail" aria-label="Müzik servisi bağlantıları">
@@ -528,10 +546,27 @@
     </main>
 
     <main id="landingViewEn" class="landing-view landing-view-en hidden" lang="en">
+      <section class="studio-entry" aria-labelledby="studioHeadingEn">
+        <h1 id="studioHeadingEn">Two studios for Spotify</h1>
+        <div class="studio-entry-grid">
+          <a class="studio-entry-card studio-entry-playlist" href="#landingHeroSectionEn">
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+            <h2>Playlist Studio</h2>
+            <p>Analyze your playlists, find duplicates, edit, and listen.</p>
+            <span>Open Playlist Studio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="studio-entry-card studio-entry-theme" href="/themes/?lang=en">
+            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+            <h2>Theme Studio</h2>
+            <p>Explore Spotify themes and apply them on Windows.</p>
+            <span>Explore themes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      </section>
       <section class="landing-hero" id="landingHeroSectionEn" aria-labelledby="landingTitleEn">
         <div class="landing-copy">
           <span class="landing-kicker">TIFY PLUS / YOUR PERSONAL MUSIC STUDIO</span>
-          <h1 id="landingTitleEn">Rediscover your<br><em>playlists.</em></h1>
+          <h2 id="landingTitleEn" class="landing-playlist-title">Rediscover your<br><em>playlists.</em></h2>
           <p>Find repeated tracks, see how your playlists connect, and manage your music library on your own terms. All in one workspace.</p>
           <div class="landing-provider-label"><span>CONNECT YOUR SPOTIFY LIBRARY</span><i></i></div>
           <div class="landing-provider-rail">

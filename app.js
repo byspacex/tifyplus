@@ -5004,6 +5004,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'custom_spotify_client_id',
     'tify_ui_language',
     'tify_ui_theme',
+    'tify_theme_favorites',
     'tify_artist_genres_v2',
     'tify_musicbrainz_genres_v1',
     'tify_privacy_notice_v1'
@@ -5097,7 +5098,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Yerel verileriniz JSON olarak dışa aktarıldı.', 'success');
   }
 
-  function deleteAllLocalPrivacyData() {
+  async function deleteAllLocalPrivacyData() {
     const confirmed = window.confirm('Spotify oturumu, yerel playlist önbelleği, yedekler ve tüm Tify Plus tercihleri bu tarayıcıdan silinecek. Devam edilsin mi?');
     if (!confirmed) return;
     const keysToDelete = [];
@@ -5106,6 +5107,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (key && (key.startsWith('spotify_') || key.startsWith('tify_') || key === 'custom_spotify_client_id')) keysToDelete.push(key);
     }
     keysToDelete.forEach(key => localStorage.removeItem(key));
+    sessionStorage.removeItem('tify_theme_favorites');
+    await globalThis.caches?.delete('tify-theme-catalog-v1').catch(() => {});
     ['spotify_access_token','spotify_refresh_token','spotify_token_expires_at','spotify_code_verifier','spotify_client_id'].forEach(key => sessionStorage.removeItem(key));
     if (spotifyPlayer) spotifyPlayer.disconnect();
     window.location.reload();

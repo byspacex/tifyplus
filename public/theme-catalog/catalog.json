@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "revision": "78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce",
+  "repository": "https://github.com/spicetify/spicetify-themes",
+  "themes": [
+    {
+      "id": "flow",
+      "name": "Flow",
+      "author": "Ruixi-Zhang · yslDevelop · ian-Liaozy · alexcasieri30",
+      "group": "colorful",
+      "description": {
+        "tr": "Yumuşak geçişler ve pastel tonlar.",
+        "en": "Soft gradients and pastel tones."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Flow",
+      "variants": [
+        {
+          "scheme": "Violet",
+          "image": "flow/violet.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Flow/screenshots/violet.png"
+        },
+        {
+          "scheme": "Ocean",
+          "image": "flow/ocean.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Flow/screenshots/ocean.png"
+        },
+        {
+          "scheme": "Pink",
+          "image": "flow/pink.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Flow/screenshots/pink.png"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "d0fe6c2bae3c82a2098ba11c2432f836a0aa7e72aaeda009ed8b1cf782df5da9",
+        "color.ini": "cc6674017fb4775ae6552bdda5db21a8426c33f163ac0fb2f66d31109f7cbafb",
+        "LICENSE.txt": "8c95e78802a6012c9909aaeca6a474ced12e18232f0b9f9b9c35c951d7bc621c",
+        "violet.jpg": "d4436b88988919d4b1426ab8d53d9f63d26c511c46e44db3888cea4697bdb3b4",
+        "ocean.jpg": "544765fb27abef48e3863bea016d7aa0e71097bd48b6282bb7ad0f9b641ec09f",
+        "pink.jpg": "78f2dd5354639553d6d386793dfd543de09575ce8acea1fdbd4c13eaa21995cb"
+      }
+    },
+    {
+      "id": "ziro",
+      "name": "Ziro",
+      "author": "schnensch",
+      "group": "minimal",
+      "description": {
+        "tr": "Sade çizgiler ve Rose Pine renkleri.",
+        "en": "Clean lines in Rose Pine palettes."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Ziro",
+      "variants": [
+        {
+          "scheme": "rose-pine",
+          "image": "ziro/rose-pine.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Ziro/screenshots/rose-pine.jpg"
+        },
+        {
+          "scheme": "rose-pine-moon",
+          "image": "ziro/rose-pine-moon.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Ziro/screenshots/rose-pine-moon.jpg"
+        },
+        {
+          "scheme": "rose-pine-dawn",
+          "image": "ziro/rose-pine-dawn.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Ziro/screenshots/rose-pine-dawn.jpg"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "3c73960ce910e664641b148861ab885a43c18118920e719f5ee73ee36bf78dea",
+        "color.ini": "753c818bad091319df5b24b0f0988cbb07a600faf7b437ac8c2fc8c9c1ad689f",
+        "LICENSE.txt": "20d40c4f2366f52e9c88c5c937d40243db7306e1841b555abc77b37ec169b0ee",
+        "rose-pine.jpg": "50086f047657b5dda5ba3375de7552ce3dd7dc694d3a0c4c76fd4a188dce3b97",
+        "rose-pine-moon.jpg": "5f760ae7a4d12adfadd684b4644cbab226c0a78979d8f4d7046bfe565b85b5c8",
+        "rose-pine-dawn.jpg": "9fa55ef34966e2cd40f3dbc12ff20adb9309002c0ae71bc07dd0dca88bca26ee"
+      }
+    },
+    {
+      "id": "matte",
+      "name": "Matte",
+      "author": "darkthemer",
+      "group": "minimal",
+      "description": {
+        "tr": "Mat yüzeyler ve dengeli kontrast.",
+        "en": "Matte surfaces with balanced contrast."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Matte",
+      "variants": [
+        {
+          "scheme": "matte",
+          "image": "matte/matte.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Matte/screenshots/ylx-matte.png"
+        },
+        {
+          "scheme": "periwinkle-dark",
+          "image": "matte/periwinkle-dark.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Matte/screenshots/ylx-periwinkle-dark.png"
+        },
+        {
+          "scheme": "porcelain",
+          "image": "matte/porcelain.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Matte/screenshots/ylx-porcelain.png"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "2ea308084d347a3652246259e9bef0567002043a792b2942b5859c7334574caf",
+        "color.ini": "72c3d6c3695fee685f7d4c082552d41cc15cfc7b11b705ff9dd094112cbb6278",
+        "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
+        "matte.jpg": "8910952388dda4fe24fae521b6678f9099d886a9cef822f1cf23483d7885c48b",
+        "periwinkle-dark.jpg": "ca0986bf27764439aa4d7ab7371a93aaacb33d192da0d63100b8c51a6e389de8",
+        "porcelain.jpg": "f172da22896f8563b5218839589803e68af12f15eef9df6afeb85a06386187da"
+      }
+    },
+    {
+      "id": "nightlight",
+      "name": "Nightlight",
+      "author": "iTenerai",
+      "group": "dark",
+      "description": {
+        "tr": "Gece kullanımı için yumuşak, koyu renkler.",
+        "en": "Soft, muted colors for listening at night."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Nightlight",
+      "variants": [
+        {
+          "scheme": "Nightlight Colors",
+          "image": "nightlight/nightlight-colors.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Nightlight/screenshots/nightlight.png"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "bbaed48c0d5907ad359cc7d04933b98987a713ec92bd4dea69f3c4a461601982",
+        "color.ini": "aa4ec4ff202ddeaabc8c06d4f6bdf95e3134dd925e6b8aedb0ad4bd0e553d0dc",
+        "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
+        "nightlight-colors.jpg": "d7791001406c6c07f745dbc4cf0f16b61a72a294a4951e4d9221e17eb8ec06c3"
+      }
+    },
+    {
+      "id": "sharkblue",
+      "name": "SharkBlue",
+      "author": "MrBiscuit921",
+      "group": "dark",
+      "description": {
+        "tr": "Koyu arka plan ve derin mavi vurgular.",
+        "en": "A dark base with deep blue accents."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/SharkBlue",
+      "variants": [
+        {
+          "scheme": "Base",
+          "image": "sharkblue/base.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/SharkBlue/screenshot.png"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "219a5ba5bdc70c3dba3bf459e8155753caa0d9f6774a8fa16fadd221d4ba87f6",
+        "color.ini": "ea78a04bd9a7a5c8a869fce3954c5f670201435144a06326452b520c8b69a85e",
+        "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
+        "base.jpg": "522f4f499dcc0fe32686d1b6853668985662c7faaf3ae0f81324ca71af30bfcd"
+      }
+    },
+    {
+      "id": "burntsienna",
+      "name": "BurntSienna",
+      "author": "pjaspinski",
+      "group": "colorful",
+      "description": {
+        "tr": "Toprak tonları ve sıcak turuncu vurgular.",
+        "en": "Earth tones with warm orange accents."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/BurntSienna",
+      "variants": [
+        {
+          "scheme": "Base",
+          "image": "burntsienna/base.jpg",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/BurntSienna/screenshot.png"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "e27fc2b38253e4a34c4699eba520ddebcb4a26c67ea17054ec65f6fbc142c616",
+        "color.ini": "0b2abe1901f3a29efa66440ea11d12c27398d6aa8c28e4bb032d21b2bc43b672",
+        "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
+        "base.jpg": "ce134712c164ed933c2c685f673690e0ae5468e6ac94c724dda6fc2c3a665108"
+      }
+    },
+    {
+      "id": "onepunch",
+      "name": "Onepunch",
+      "author": "okarin001",
+      "group": "minimal",
+      "description": {
+        "tr": "Gruvbox tonlarında açık ve koyu düzenler.",
+        "en": "Light and dark layouts in Gruvbox tones."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Onepunch",
+      "variants": [
+        {
+          "scheme": "dark",
+          "image": "onepunch/dark_home.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Onepunch/screenshots/dark_home.png"
+        },
+        {
+          "scheme": "light",
+          "image": "onepunch/light_home.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Onepunch/screenshots/light_home.png"
+        },
+        {
+          "scheme": "legacy",
+          "image": "onepunch/legacy_ylx.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Onepunch/screenshots/legacy_ylx.png"
+        }
+      ],
+      "compatibility": "unverified",
+      "files": {
+        "user.css": "60ba0558900072661f4081ef7e7e3c0141c00725d2d69a37430f2e1ee8646f08",
+        "color.ini": "f358632d352dd17f063e1677bf6781853556010e57d2d7063753f28cf9e2598b",
+        "LICENSE.txt": "36970818184b6adb759b0551bdb04d8d248c86a55d60a9e433b49e303b182be4",
+        "dark_home.png": "673087e8bea1de3207f1cb0834dd22b22dfa5c261c74e50885281cbdb36a1a61",
+        "light_home.png": "86bb169701a77cb59b2fed4194ac7f002be64d46ee16ffd1a4247932c9e52ac0",
+        "legacy_ylx.png": "8e49b8869075f17b6e1619b2f21fd6af4f4af00c14a7516d5591ab3b917e2e1f"
+      }
+    },
+    {
+      "id": "dreary",
+      "name": "Dreary",
+      "author": "CharlieS1103",
+      "group": "dark",
+      "description": {
+        "tr": "Belirgin çerçeveler ile koyu ve mat renkler.",
+        "en": "Defined borders and muted, dark colors."
+      },
+      "source": "https://github.com/spicetify/spicetify-themes/tree/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Dreary",
+      "variants": [
+        {
+          "scheme": "Deeper",
+          "image": "dreary/deeper.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Dreary/deeper.png"
+        },
+        {
+          "scheme": "Golden",
+          "image": "dreary/golden.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Dreary/golden.png"
+        },
+        {
+          "scheme": "Mono",
+          "image": "dreary/mono.png",
+          "original": "https://github.com/spicetify/spicetify-themes/blob/78a2b38413c2b4fb64b44ffeab2bc41b04dd11ce/Dreary/mono.png"
+        }
+      ],
+      "compatibility": "outdated",
+      "files": {
+        "user.css": "e26b403c183a53c7861e1cbe267c2314f1b4b7c541aaa98c2845886c6106fa98",
+        "color.ini": "60c09e22db76ab5f1a0bbf1f3f7cf5fbf5f3583c2f69fa3cd48e55a9728af350",
+        "LICENSE.txt": "c2fc7f0965689a0cc2e978aea78596cd184aa8bd08fe4e3eeebf591a78d951e1",
+        "deeper.png": "cd95571be7cd743e61fa92c1ab8e7c3e992bb4bd07543a90cf0cb2da4f0e0b3c",
+        "golden.png": "9f1c3fb24092a7d85882b3ef5a3d5d85c1bd9a06f438d0df96501fd60b44835c",
+        "mono.png": "82a336f439277f34868732a37a1ad4f3c00020c9e357e221233a5075535652ef"
+      }
+    }
+  ],
+  "serial": 1
+}
