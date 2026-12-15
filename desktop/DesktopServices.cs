@@ -178,6 +178,7 @@ internal sealed class DesktopServices
         if (!enabled)
         {
             if (ReadTask(folder) != null) folder.DeleteTask(taskName, 0);
+            try { folder.DeleteTask(taskName + "-Bridge", 0); } catch (Exception) { }
             return;
         }
 
@@ -193,6 +194,8 @@ internal sealed class DesktopServices
             {
                 foreach (string name in new[] { "Maintenance.ps1", "Catalog.ps1" })
                     File.Copy(Path.Combine(App, name), Path.Combine(staging, name));
+                foreach (string name in new[] { "tifyplus", "theme-catalog" })
+                    CopyDirectory(Path.Combine(App, name), Path.Combine(staging, name));
                 File.Copy(Path.Combine(root, "TifyPlus.exe"), Path.Combine(staging, "TifyPlus.exe"));
                 Directory.Move(staging, destination);
             }
@@ -218,7 +221,60 @@ internal sealed class DesktopServices
         action.WorkingDirectory = destination;
         action.Arguments = "--scheduled";
         folder.RegisterTaskDefinition(taskName, definition, 6, account, null, 3, null);
+        dynamic bridge = service.NewTask(0);
+        bridge.RegistrationInfo.Description = "Connects the Spotify Tify Plus page to local theme maintenance.";
+        bridge.Principal.UserId = account;
+        bridge.Principal.LogonType = 3;
+        bridge.Principal.RunLevel = 0;
+        bridge.Settings.MultipleInstances = 2;
+        bridge.Settings.DisallowStartIfOnBatteries = false;
+        bridge.Settings.StopIfGoingOnBatteries = false;
+        bridge.Settings.ExecutionTimeLimit = "PT0S";
+        dynamic bridgeLogon = bridge.Triggers.Create(9);
+        bridgeLogon.UserId = account;
+        dynamic bridgeAction = bridge.Actions.Create(0);
+        bridgeAction.Path = Path.Combine(destination, "TifyPlus.exe");
+        bridgeAction.WorkingDirectory = destination;
+        bridgeAction.Arguments = "--bridge";
+        try
+        {
+            dynamic previous = folder.GetTask(taskName + "-Bridge");
+            previous.Stop(0);
+            for (int i = 0; i < 20 && (int)previous.State == 4; i++)
+                System.Threading.Thread.Sleep(100);
+        }
+        catch (Exception) { }
+        dynamic registered = folder.RegisterTaskDefinition(taskName + "-Bridge", bridge, 6, account, null, 3, null);
         File.Delete(Path.Combine(Home, "repair-paused"));
+        if (File.Exists(Path.Combine(Home, "bridge.key")))
+        {
+            System.Threading.Thread.Sleep(1000);
+            registered.Run(null);
+            for (int attempt = 0; attempt < 20; attempt++)
+            {
+                try
+                {
+                    using (var client = new System.Net.Sockets.TcpClient())
+                    {
+                        client.Connect(System.Net.IPAddress.Loopback, 47831);
+                        return;
+                    }
+                }
+                catch (System.Net.Sockets.SocketException) { }
+                if (attempt == 8) { try { registered.Run(null); } catch (Exception) { } }
+                System.Threading.Thread.Sleep(300);
+            }
+            throw new IOException("Yerel Spotify bağlantısı başlatılamadı. Windows görevini kontrol edin.");
+        }
+    }
+
+    private static void CopyDirectory(string source, string destination)
+    {
+        Directory.CreateDirectory(destination);
+        foreach (string file in Directory.GetFiles(source))
+            File.Copy(file, Path.Combine(destination, Path.GetFileName(file)));
+        foreach (string directory in Directory.GetDirectories(source))
+            CopyDirectory(directory, Path.Combine(destination, Path.GetFileName(directory)));
     }
 
     public Process Run(string action, Theme theme, int variant, int serial)

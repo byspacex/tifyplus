@@ -37,7 +37,7 @@ internal sealed class StudioWindow
         TifyPlusLauncher.UseDarkCaption(Window);
         Window.FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         Window.Icon = Get<Image>("Brand").Source = DesktopServices.ReadImage(Path.Combine(service.App, "brand.png"));
-        maintenance = new[] { "RefreshCatalog", "RepairNow", "UpdateCli", "UpdateMarketplace", "BackupSettings", "RestoreSpotify", "EnableRepair" }
+        maintenance = new[] { "RefreshCatalog", "RepairNow", "UpdateCli", "UpdateMarketplace", "InstallTifyApp", "BackupSettings", "RestoreSpotify", "EnableRepair" }
             .Select(Get<Button>).ToArray();
         LoadCatalog();
         BindEvents();
@@ -96,6 +96,11 @@ internal sealed class StudioWindow
         Click("RepairNow", () => Run("Repair"));
         Click("UpdateCli", () => Run("UpdateCli"));
         Click("UpdateMarketplace", () => Run("Marketplace"));
+        Click("InstallTifyApp", () =>
+        {
+            if (Confirm("Spotify içine Tify Plus kur", "Ayarların yedeklenir. Kurulum için Spotify’ı kapat ve ardından devam et.", "Kur"))
+                Run("InstallTifyApp");
+        });
         Click("BackupSettings", () => Run("BackupSettings"));
         Click("RestoreSpotify", () =>
         {
@@ -280,6 +285,11 @@ internal sealed class StudioWindow
                 await Task.Run(() => process.WaitForExit());
                 if (process.ExitCode == 2) Post("Başka bir onarım sürüyor. Biraz sonra yeniden dene.");
                 else if (!ShowResult(action)) Post("İşlem sonucu okunamadı. İşlem günlüğünü kontrol et.");
+                else if (process.ExitCode == 0 && action == "InstallTifyApp")
+                {
+                    service.SetRepair(true);
+                    Post("Tify Plus Spotify içine kuruldu. Otomatik onarım açıldı.");
+                }
             }
             if (section == "SystemNav") UpdateSystem();
         }

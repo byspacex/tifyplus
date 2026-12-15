@@ -32,7 +32,7 @@ try {
     $arguments += @('mscorlib.dll', 'System.dll', 'System.Core.dll', 'System.Xaml.dll', 'System.Xml.dll',
         'System.Web.Extensions.dll', 'Microsoft.CSharp.dll', 'WPF\WindowsBase.dll', 'WPF\PresentationCore.dll',
         'WPF\PresentationFramework.dll', 'WPF\UIAutomationTypes.dll') | ForEach-Object { "/reference:$(Join-Path $framework $_)" }
-    $arguments += @('TifyPlusLauncher.cs', 'StudioWindow.cs', 'DesktopServices.cs') | ForEach-Object { Join-Path $desktop $_ }
+    $arguments += @('TifyPlusLauncher.cs', 'StudioWindow.cs', 'DesktopServices.cs', 'SpotifyBridge.cs', 'SetupWindow.cs') | ForEach-Object { Join-Path $desktop $_ }
     & $dotnet @arguments
     if ($LASTEXITCODE -ne 0) { throw 'Windows launcher compilation failed.' }
 } finally { Remove-Item -LiteralPath $icon -Force }

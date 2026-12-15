@@ -1,0 +1,23 @@
+.tify-studio{color:#f5f3ff;font-family:inherit;padding:16px 0 32px;max-width:1120px;margin:auto;--tify-line:#393346}
+.tify-studio *{box-sizing:border-box}
+.tify-studio h1,.tify-studio h2,.tify-studio p{margin:0}
+.tify-head,.tify-palette,.tify-tools,.tify-actions,.tify-card-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tify-head{padding:16px 18px;border:1px solid var(--tify-line);border-radius:16px;background:linear-gradient(115deg,#28203b,#17151f);margin-bottom:14px}
+.tify-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#a78bfa;color:#171328;font-weight:900;font-size:26px}
+.tify-head h1{font-size:24px;letter-spacing:-.05em}.tify-head p,.tify-card-meta,.tify-detail p{color:#b6afc7;font-size:13px}
+.tify-head a{margin-left:auto}.tify-studio a{color:#c4b5fd;text-decoration:none;font-size:13px}
+.tify-studio button,.tify-studio select,.tify-studio input{font:inherit;color:inherit;border:1px solid var(--tify-line);background:#211d2b;border-radius:9px;padding:8px 12px}
+.tify-studio button,.tify-studio select{cursor:pointer}.tify-studio button[aria-pressed=true]{border-color:#a78bfa;color:#c4b5fd}
+.tify-palette{margin:12px 0;font-size:13px}.tify-tools{margin:12px 0 16px}.tify-tools input{flex:1;min-width:140px}
+.tify-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.tify-card,.tify-detail{border:1px solid var(--tify-line);border-radius:13px;background:#191720;overflow:hidden}
+.tify-studio .tify-cover{display:block;width:100%;padding:0;text-align:left;background:transparent;border:0}
+.tify-cover img,.tify-detail img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;background:#272331}
+.tify-cover strong{display:block;padding:9px 10px 0}.tify-card-meta{justify-content:space-between;padding:3px 10px 9px;gap:4px}
+.tify-card-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80%}
+.tify-card-meta button{padding:3px 7px;background:transparent;border:0;font-size:18px}
+.tify-detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding:12px;margin-bottom:14px}
+.tify-detail img{border-radius:8px}.tify-detail h2{font-size:20px}.tify-detail select,.tify-actions{margin-top:8px}
+.tify-status{font-size:13px;color:#c4b5fd;margin:8px 0!important}
+.tify-studio :focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+@media(max-width:520px){.tify-detail{grid-template-columns:1fr}.tify-head{padding:12px}.tify-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}

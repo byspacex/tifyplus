@@ -45,9 +45,9 @@ Tify Plus, Spotify müzik arşivini tek bir kişisel çalışma alanında daha a
 
 ZIP’i tamamen çıkarıp **TifyPlus.exe** dosyasına çift tıklayın. Windows 10/11’de Spotify’ın web sitesinden yüklenen masaüstü sürümü desteklenir. Spotify’ı en az bir kez açın ve tema uygulamadan önce kapatın. Uygulama Spicetify’ın resmî Windows uyumluluk aralığını kontrol eder. Tema için uyumluluk bilgisi ayrı gösterilir.
 
-Tema Stüdyosu, doğrudan Windows uygulamasında açılır. PowerShell yalnızca katalog yenileme, uygulama ve onarım gibi arka plan işlemleri için kullanılır.
+Windows paketini açıp TifyPlus.exe ile kurulumu başlatın. Kurulum ayarları yedekler, Marketplace ve Tify Plus’ı Spotify’a ekler, ardından otomatik onarımı etkinleştirir. Tema Stüdyosu’na Spotify içinden erişilir. Web kataloğu aynı tema ve renkleri gösterir.
 
-**Kataloğu yenile** seçeneği web’de yayımlanan kataloğu indirir. **Kurulu temayı güncelle** etkin rengi koruyarak seçilen temanın dosyalarını yeniler. **Ayarları yedekle** seçeneği ayarların bir kopyasını kaydeder. Otomatik onarım Windows oturumunda Görev Zamanlayıcı ile çalışır. Spotify açıkken bekler. **Spotify görünümünü sıfırla** özgün görünümü geri yükler ve otomatik onarımı durdurur.
+Spotify içindeki Tify Plus kısayolundan arama, favoriler, önizleme ve renk seçeneklerine erişin. Tema uygulandığında ayarlar yedeklenir ve Spotify yeniden açılır. Otomatik onarım Windows oturumunda Görev Zamanlayıcı ile çalışır ve Spotify açıkken bekler. Yeni Spotify sürümünde Spicetify uyumluluğu doğrulanana kadar onarım ertelenir. Sürüm sabitlenmez.
 
 ## Yerel geliştirme
 
